@@ -362,7 +362,10 @@ CLOTH_CATEGORIES = ("upper", "lower", "full", "attire")
 WARDROBE_CATEGORIES = ("top", "bottom", "outerwear", "shoes", "bag", "accessories")
 WARDROBE_CATEGORY_USES_CLOTH_MODEL = {"top", "bottom", "outerwear"}
 # 衣橱品类 → u2net_cloth_seg 的 cloth_category 参数
-WARDROBE_CATEGORY_TO_CLOTH_CATEGORY = {"top": "upper", "bottom": "lower", "outerwear": "full"}
+# outerwear 用 attire（upper+lower+full 并集）：长外套既不在 upper 也不在 lower，
+# full（连衣裙语义）会漏主体；实测长西服 top/bottom 双空、旧测 full 输出仅 isnet 的 1/14
+# （见 docs/A01_能力盘点.md §2）
+WARDROBE_CATEGORY_TO_CLOTH_CATEGORY = {"top": "upper", "bottom": "lower", "outerwear": "attire"}
 SEGMENT_MAX_BYTES = 10 * 1024 * 1024
 SEGMENT_MAX_SIDE = 1536  # 超长边的原图先等比缩小，控制输出 PNG 体积与耗时
 SEGMENT_ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}

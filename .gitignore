@@ -74,6 +74,10 @@ inference_service/models/*metrics*.json
 inference_service/models/*report*.json
 inference_service/models/*predictions*.csv
 inference_service/models/*prediction*.json
+# MGT 模型（TryOffDiff v2，3.2GB，群传分发；SSPL/商业许可待核验，不进仓库）
+inference_service/models/tryoffdiffv2_multi.pth
+# A01 授权图集（本地收集，不进库）
+inference_service/test_images/
 inference_service/models/*confusion_matrix*.png
 inference_service/models/*confusion_matrix*.csv
 inference_service/models/*crop*.csv
