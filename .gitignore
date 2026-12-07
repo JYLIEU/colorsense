@@ -76,6 +76,10 @@ inference_service/models/*predictions*.csv
 inference_service/models/*prediction*.json
 # MGT 模型（TryOffDiff v2，3.2GB，群传分发；SSPL/商业许可待核验，不进仓库）
 inference_service/models/tryoffdiffv2_multi.pth
+# SCHP LIP-20 人体解析 ONNX（pirocheto/schp-lip-20，MIT；65MB 本地暂存）
+inference_service/models/schp_lip20_int8.onnx
+inference_service/models/schp_lip20.onnx
+inference_service/models/schp_lip20.onnx.data
 # A01 授权图集（本地收集，不进库）
 inference_service/test_images/
 inference_service/models/*confusion_matrix*.png

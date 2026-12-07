@@ -1,3 +1,4 @@
+import base64
 import io
 import json
 import logging
@@ -15,6 +16,7 @@ from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
 from face_detector import FACE_DETECTOR_MODEL_PATH, MIN_FACE_CONFIDENCE, detect_face_and_extract_skin
+from human_parser import SCHP_MODEL_PATH, parse as parse_human
 from preprocess import load_backend_model, load_metadata, predict_one_crop
 from season_classifier import classify_hex, classify_season
 
@@ -487,3 +489,104 @@ async def segment_image(
         media_type="image/png",
         headers={"X-Mask-Ratio": f"{alpha_ratio:.4f}", "X-Segment-Model": used_model},
     )
+
+
+# --- 导入与服饰解析（A02）---
+
+
+@app.post("/parse", response_model=None)
+async def parse_image(
+    image: UploadFile = File(...),
+    personIndex: int = Form(0),
+) -> JSONResponse:
+    """A02 导入与服饰解析：SCHP 人体解析 + 连通域分人 + 部位→品类拆解。
+
+    同步接口（R1 实测 p50≈0.35s/张）。返回 persons 供多人选择、items 为选中
+    人物的单品卡片（类别/bbox/主色/透明 PNG）；SCHP 整人无输出时用 isnet
+    对人物区域做 L2 降级（docs/A02_导入解析_设计.md §5）。
+    """
+    request_started_at = perf_counter()
+    _trace(f"Parse upload received filename={image.filename!r} content_type={image.content_type!r}")
+
+    if image.content_type not in SEGMENT_ALLOWED_TYPES:
+        raise HTTPException(status_code=400, detail="仅支持 JPG、PNG 或 WebP 图片")
+    if personIndex < 0:
+        raise HTTPException(status_code=400, detail="personIndex 不能为负数")
+
+    image_bytes = await image.read()
+    if len(image_bytes) > SEGMENT_MAX_BYTES:
+        raise HTTPException(status_code=400, detail="图片不能超过 10MB")
+
+    try:
+        source_image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+        source_image.load()
+    except (UnidentifiedImageError, OSError, ValueError):
+        raise HTTPException(status_code=400, detail="图片无法读取，请上传有效图片")
+
+    max_side = max(source_image.size)
+    if max_side > SEGMENT_MAX_SIDE:
+        scale = SEGMENT_MAX_SIDE / max_side
+        target = (round(source_image.width * scale), round(source_image.height * scale))
+        _trace(f"Parse downscale {source_image.size} -> {target}")
+        source_image = source_image.resize(target, Image.Resampling.LANCZOS)
+
+    if not SCHP_MODEL_PATH.exists():
+        raise HTTPException(status_code=503, detail="解析模型不可用，请稍后重试")
+
+    try:
+        result = parse_human(source_image, personIndex if personIndex else None)
+    except Exception as exc:
+        _trace(f"Human parsing failed: {type(exc).__name__} {exc}")
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail="解析失败，请更换图片重试") from exc
+
+    fallback_used = "none"
+    items = result["items"]
+
+    # L2 降级：选中人物（或平铺全图）SCHP 一件服装都没识别出 → isnet 抠该区域前景
+    if not items:
+        try:
+            session, remove_image = _general_remover()
+            persons = result["persons"]
+            if persons:
+                x, y, w, h = persons[result["personSelected"] or 0]["bbox"]
+                crop = source_image.crop((x, y, x + w, y + h))
+            else:
+                crop = source_image
+            cutout = remove_image(crop, session=session)
+            if cutout.mode != "RGBA":
+                cutout = cutout.convert("RGBA")
+            buf = io.BytesIO()
+            cutout.save(buf, format="PNG")
+            b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+            alpha = np.asarray(cutout)[:, :, 3]
+            if float((alpha >= 128).mean()) > 0.005:
+                items.append(
+                    {
+                        "category": None,  # isnet 不分类，前端让用户选
+                        "rawLabels": ["isnet-foreground"],
+                        "bbox": None,
+                        "maskRatio": round(float((alpha >= 128).mean()), 4),
+                        "maskPng": f"data:image/png;base64,{b64}",
+                    }
+                )
+                fallback_used = "isnet"
+        except Exception as exc:
+            _trace(f"isnet fallback failed: {type(exc).__name__} {exc}")
+
+    response = {
+        "success": True,
+        "persons": [
+            {k: v for k, v in p.items() if k != "componentId"} for p in result["persons"]
+        ],
+        "items": items,
+        "fallbackUsed": fallback_used,
+        "personSelected": result["personSelected"],
+        "durationMs": round((perf_counter() - request_started_at) * 1000, 1),
+    }
+    _trace(
+        f"Parse completed size={source_image.size} persons={len(response['persons'])} "
+        f"items={len(items)} fallback={fallback_used} "
+        f"duration_ms={(perf_counter() - request_started_at) * 1000:.1f}"
+    )
+    return JSONResponse(content=response)
