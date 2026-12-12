@@ -221,5 +221,7 @@ experiments/**/results/
 inference_service/_*.py
 inference_service/_mgt_out/
 inference_service/_mgt_repo/
+inference_service/start.log
+inference_service/models/tryoffdiffv2_multi.*
 _old_import_page.tsx
 docs/mgt_compare.png
