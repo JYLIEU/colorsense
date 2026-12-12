@@ -1,0 +1,311 @@
+[
+  {
+    "id": "A01-home",
+    "route": "/",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "上传照片，发现属于你的色彩",
+    "bodyLen": 730,
+    "durationMs": 5737,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "A02-upload",
+    "route": "/upload",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 9251,
+    "consoleErrors": [],
+    "failedRequests": [
+      "net::ERR_ABORTED http://localhost:3000/?_rsc=r3yhw"
+    ],
+    "badResponses": []
+  },
+  {
+    "id": "A03-processing",
+    "route": "/processing",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 6810,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "A04-result-preview",
+    "route": "/result",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 6086,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "A05-history",
+    "route": "/history",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 8064,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "A06-login",
+    "route": "/login",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 5060,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "A07-auth",
+    "route": "/auth",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 6870,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "A08-settings",
+    "route": "/settings",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 6052,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "B01-create",
+    "route": "/create",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 6874,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "B02-studio",
+    "route": "/studio",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 7059,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "B03-outfit",
+    "route": "/outfit",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 7563,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "B04-outfit-result",
+    "route": "/outfit/result",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 7788,
+    "consoleErrors": [],
+    "failedRequests": [
+      "net::ERR_ABORTED http://localhost:3000/api/weather/current?q=%E4%B8%8A%E6%B5%B7%E5%B8%82",
+      "net::ERR_ABORTED http://localhost:3000/api/weather/current?q=%E4%B8%8A%E6%B5%B7%E5%B8%82"
+    ],
+    "badResponses": []
+  },
+  {
+    "id": "C01-wardrobe",
+    "route": "/wardrobe",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 7215,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+      "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+    ],
+    "failedRequests": [],
+    "badResponses": [
+      "502 http://localhost:3000/api/wardrobe/season-tag",
+      "502 http://localhost:3000/api/wardrobe/season-tag"
+    ]
+  },
+  {
+    "id": "D01-community",
+    "route": "/community",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "穿搭社区",
+    "bodyLen": 208,
+    "durationMs": 7261,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "D02-community-publish",
+    "route": "/community/publish",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "登录后即可发布穿搭灵感",
+    "bodyLen": 188,
+    "durationMs": 6889,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "D03-me",
+    "route": "/me",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "登录后管理你的穿搭作品",
+    "bodyLen": 165,
+    "durationMs": 6934,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "D04-me-persona",
+    "route": "/me/persona",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 6791,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "D05-profile-portrait",
+    "route": "/profile/portrait",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 7021,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "D06-profile-style",
+    "route": "/profile/style",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 7420,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "D07-onboarding-style",
+    "route": "/onboarding/style-profile",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "欢迎来到 ColorSense",
+    "bodyLen": 233,
+    "durationMs": 7091,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "E01-admin",
+    "route": "/admin",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "工作台概览",
+    "bodyLen": 202,
+    "durationMs": 8364,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "failedRequests": [],
+    "badResponses": [
+      "401 http://localhost:3000/api/admin/auth/me",
+      "401 http://localhost:3000/api/admin/auth/me"
+    ]
+  },
+  {
+    "id": "E02-admin-login",
+    "route": "/admin/login",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "社区管理后台登录",
+    "bodyLen": 317,
+    "durationMs": 5443,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  {
+    "id": "E03-moderation",
+    "route": "/moderation",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "无审核权限（403）",
+    "bodyLen": 206,
+    "durationMs": 7027,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "failedRequests": [],
+    "badResponses": [
+      "401 http://localhost:3000/api/community/moderation/queue"
+    ]
+  },
+  {
+    "id": "A09-season-spring",
+    "route": "/season/spring",
+    "status": 200,
+    "title": "ColorSense | AI 四季色彩诊断",
+    "heading": "🌸 春型",
+    "bodyLen": 914,
+    "durationMs": 8870,
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  }
+]

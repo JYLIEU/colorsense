@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#deebfd"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<g id="layer-shapes" data-name="Shapes">
+<rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+<ellipse cx="105" cy="75" rx="330" ry="255" fill="#81bfe9" fill-opacity="0.30" filter="url(#soft)"/>
+<ellipse cx="1380" cy="85" rx="320" ry="225" fill="#578af4" fill-opacity="0.18" filter="url(#soft)"/>
+<ellipse cx="1036" cy="880" rx="280" ry="260" fill="#81bfe9" fill-opacity="0.24" filter="url(#soft)"/>
+<rect x="0.0" y="0.0" width="1440.0" height="72.0" rx="0" fill="#ffffff"/>
+<rect x="40.0" y="18.0" width="36.0" height="36.0" rx="12" fill="#181698"/>
+<rect x="1140.0" y="20.0" width="260.0" height="32.0" rx="16" fill="#f5f9ff" stroke="#cbdcf0" stroke-width="1"/>
+<ellipse cx="1378.0" cy="36.0" rx="16.0" ry="16.0" fill="#578af4"/>
+<rect x="450.0" y="130.0" width="540.0" height="630.0" rx="30" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="492.0" y="250.0" width="456.0" height="46.0" rx="14" fill="#f0f5fd"/>
+<rect x="494.0" y="252.0" width="222.0" height="42.0" rx="12" fill="#ffffff"/>
+<rect x="492.0" y="350.0" width="456.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="492.0" y="454.0" width="456.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="494.0" y="546.0" width="16.0" height="16.0" rx="3" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<rect x="492.0" y="590.0" width="456.0" height="56.0" rx="14" fill="#181698"/>
+<rect x="492.0" y="706.0" width="214.0" height="36.0" rx="12" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="726.0" y="706.0" width="214.0" height="36.0" rx="12" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+</g>
+<g id="layer-lines" data-name="Lines">
+<polyline points="0.0,72.0 1440.0,72.0" fill="none" stroke="#cbdcf0" stroke-width="1"/>
+<polyline points="492.0,686.0 620.0,686.0" fill="none" stroke="#cbdcf0" stroke-width="1"/>
+<polyline points="820.0,686.0 948.0,686.0" fill="none" stroke="#cbdcf0" stroke-width="1"/>
+</g>
+<g id="layer-text" data-name="Text">
+<text x="50.0" y="47.0" font-family="Microsoft YaHei" font-size="22" font-weight="bold" fill="#ffffff">C</text>
+<text x="88.0" y="43.0" font-family="Microsoft YaHei" font-size="19" font-weight="bold" fill="#181698">ColorSense</text>
+<text x="250.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">美学社区</text>
+<text x="344.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">创作工作台</text>
+<text x="453.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">开始诊断</text>
+<text x="547.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">我的衣橱</text>
+<text x="641.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">历史记录</text>
+<text x="1154.0" y="41.0" font-family="Microsoft YaHei" font-size="13" fill="#96a4ba">搜索穿搭关键词 / 作者</text>
+<text x="1371.0" y="41.1" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#ffffff">林</text>
+<text x="1352.0" y="64.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98"></text>
+<text x="492.0" y="198.0" font-family="Microsoft YaHei" font-size="26" font-weight="bold" fill="#181698">欢迎回到 ColorSense</text>
+<text x="492.0" y="226.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">登录后可保存诊断记录、管理衣橱并参与社区互动</text>
+<text x="591.0" y="279.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#181698">登录</text>
+<text x="818.0" y="279.0" font-family="Microsoft YaHei" font-size="14" fill="#6e7c98">注册</text>
+<text x="492.0" y="336.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#262e46">邮箱 / 手机号</text>
+<text x="510.0" y="378.0" font-family="Microsoft YaHei" font-size="13" fill="#9eacc2">you@example.com</text>
+<text x="492.0" y="440.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#262e46">密码</text>
+<text x="510.0" y="482.0" font-family="Microsoft YaHei" font-size="13" fill="#9eacc2">请输入登录密码</text>
+<text x="520.0" y="560.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">记住登录状态</text>
+<text x="820.0" y="560.0" font-family="Microsoft YaHei" font-size="13" fill="#578af4">忘记密码？</text>
+<text x="703.0" y="624.5" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#ffffff">登 录</text>
+<text x="678.0" y="691.0" font-family="Microsoft YaHei" font-size="12" fill="#96a4ba">或使用其他方式</text>
+<text x="536.0" y="729.0" font-family="Microsoft YaHei" font-size="12" fill="#181698">CloudBase 验证码登录</text>
+<text x="797.0" y="729.0" font-family="Microsoft YaHei" font-size="12" fill="#181698">游客浏览社区</text>
+<text x="100.0" y="867.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#96a4ba">P02  登录 / 注册</text>
+<text x="1240.0" y="865.0" font-family="Microsoft YaHei" font-size="12" fill="#aab6c8">ColorSense 原型稿 v1.0</text>
+</g>
+</svg>
