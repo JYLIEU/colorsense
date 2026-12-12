@@ -5,7 +5,7 @@ import { ApiError } from "./api-types";
 const id = z.string().trim().min(1);
 export const ResourceKindSchema = z.enum([
   "wardrobe_original", "garment_crop", "garment_mask", "garment_cutout",
-  "outfit_cover", "outfit_canvas", "ai_generated_image", "community_image",
+  "outfit_cover", "outfit_canvas", "outfit_background", "ai_generated_image", "community_image",
 ]);
 export const ResourceAccessSchema = z.enum(["private", "authorized", "public"]);
 export const ResourceStatusSchema = z.enum(["active", "expired", "revoked", "deleted"]);

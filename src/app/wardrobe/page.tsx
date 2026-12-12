@@ -33,14 +33,6 @@ import {
 
 type CategoryFilter = WardrobeCategory | "all";
 
-// 棋盘格背景：让透明背景的抠图在页面上可见（不透明图片会完全盖住它）
-const CHECKERBOARD_STYLE: React.CSSProperties = {
-  backgroundImage:
-    "linear-gradient(45deg,#e5e7eb 25%,transparent 25%),linear-gradient(-45deg,#e5e7eb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e5e7eb 75%),linear-gradient(-45deg,transparent 75%,#e5e7eb 75%)",
-  backgroundSize: "16px 16px",
-  backgroundPosition: "0 0,0 8px,8px -8px,-8px 0",
-};
-
 function isValidSeasonKey(value: string): value is WardrobeSeasonTag {
   return (SEASON_TAGS as readonly string[]).includes(value);
 }
@@ -162,6 +154,7 @@ export default function WardrobePage() {
   const [extracting, setExtracting] = useState(false);
   const [segmenting, setSegmenting] = useState(false);
   const [isCutout, setIsCutout] = useState(false);
+  const [uploadOpen, setUploadOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const previewRef = useRef("");
   const segmentSeqRef = useRef(0);
@@ -600,7 +593,7 @@ export default function WardrobePage() {
                 <Shirt className="h-4 w-4" aria-hidden="true" />
                 个人衣橱
               </p>
-              <h1 className="mt-3 text-3xl font-bold text-slate-950">{accountName} 的衣橱</h1>
+              <h1 className="mt-3 break-all text-3xl font-bold text-slate-950">{accountName} 的衣橱</h1>
               <p className="mt-2 text-sm text-slate-600">
                 上传你的衣物，系统会记录主色、适穿天气与材质，后续穿搭灵感将优先从你的衣橱里挑选单品。
               </p>
@@ -648,6 +641,14 @@ export default function WardrobePage() {
             )}
 
             {/* --- 上传表单 --- */}
+            <button type="button" aria-controls="wardrobe-upload" aria-expanded={uploadOpen || (!loading && !items.length)}
+              disabled={!loading && !items.length}
+              onClick={() => setUploadOpen(!uploadOpen)}
+              className="self-start rounded-xl bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">
+              {uploadOpen || (!loading && !items.length) ? "添加衣物" : "＋ 添加衣物"}
+              {items.length > 0 && uploadOpen && " · 收起表单"}
+            </button>
+            <div id="wardrobe-upload" hidden={!uploadOpen && (loading || items.length > 0)}>
             <form
               onSubmit={handleSubmit}
               className="grid gap-4 rounded-2xl border border-indigo-100 bg-white/60 p-4 md:p-5"
@@ -680,11 +681,11 @@ export default function WardrobePage() {
               </div>
 
               {/* 第 2 步：上传图片并补充信息 */}
-              <div className="grid gap-4 md:grid-cols-[180px_1fr]">
+              <div className="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)]">
                 <div className="flex flex-col items-center gap-2">
                   <div className="self-start text-xs font-bold text-indigo-700">第 2 步 · 上传图片</div>
                   <div
-                    className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-dashed border-indigo-200 bg-white">
+                    className="relative flex aspect-square w-full max-w-60 items-center justify-center overflow-hidden rounded-2xl border border-dashed border-indigo-200 bg-white">
                   {previewUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={previewUrl} alt="衣物预览" className="h-full w-full object-contain" />
@@ -892,6 +893,7 @@ export default function WardrobePage() {
                 </div>
               </div>
             </form>
+            </div>
 
             {/* --- 筛选与分组 --- */}
             <div className="flex flex-col gap-3">
@@ -930,7 +932,7 @@ export default function WardrobePage() {
                 ))}
               </div>
 
-              <div className="flex w-fit gap-1 rounded-full bg-indigo-50/60 p-1">
+              <div className="flex w-fit max-w-full flex-wrap gap-1 rounded-full bg-indigo-50/60 p-1">
                 {groupByOptions.map((option) => {
                   const active = groupBy === option.value;
                   return (
@@ -991,7 +993,7 @@ export default function WardrobePage() {
                         </span>
                       </h2>
                     )}
-                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                    <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
                       {group.items.map((item) => {
                         const colorSeason = colorSeasons[item.id] ?? "";
                         const thickness = thicknessOfMaterial(item.material ?? "");
@@ -999,11 +1001,11 @@ export default function WardrobePage() {
                         return (
                           <div
                             key={item.id}
-                            className="group relative flex flex-col overflow-hidden rounded-2xl border border-indigo-100 bg-white/80"
+                            className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-indigo-100 bg-white/80"
                           >
                             <div className="relative aspect-square overflow-hidden bg-white">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={item.imageUrl} alt={item.name} className="h-full w-full object-contain" />
+                              <img loading="lazy" src={item.imageUrl} alt={item.name} className="h-full w-full object-contain" />
                               <div className="absolute right-2 top-2 flex gap-1.5 opacity-0 transition group-hover:opacity-100">
                               <button
                                 type="button"

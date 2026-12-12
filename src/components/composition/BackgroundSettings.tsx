@@ -19,7 +19,7 @@ export function BackgroundSettings({ canvas, dispatch, onReset }: { canvas: Canv
       const invalid = validateBackgroundFile(file); setError(invalid);
       if (!invalid) dispatch({ type: "background", file });
     }} /></label>
-    <p className="mt-2 break-all text-[11px] text-slate-500">{canvas.backgroundImagePreview?.name ?? "未选择背景图片"} · JPG / PNG / WebP，最大8MB，仅浏览器预览</p>
+    <p className="mt-2 break-all text-[11px] text-slate-500">{canvas.backgroundImagePreview?.name ?? "未选择背景图片"} · JPG / PNG / WebP，最大8MB，保存搭配时同步保存背景</p>
     {error && <p role="alert" className="mt-2 text-xs text-amber-700">{error}</p>}
     <div className="mt-3 flex flex-wrap gap-3 text-xs"><button type="button" disabled={!canvas.backgroundImagePreview} onClick={() => dispatch({ type: "background", file: null })} className="min-h-10 rounded-lg px-2 disabled:opacity-40">移除图片 / 切回纯色</button><button type="button" onClick={() => { if (onReset) onReset(); else dispatch({ type: "color", color: CANVAS.background }); }} className="min-h-10 rounded-lg px-2">恢复默认背景</button></div>
   </div>;

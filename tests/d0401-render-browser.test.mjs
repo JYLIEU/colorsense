@@ -45,7 +45,7 @@ function findChromeExecutable() {
 
 const chrome = findChromeExecutable();
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-test("D04-01 actual browser PNG dimensions, layer pixels, rotation, missing assets, font failure and cancellation (offline fixtures only)",
+test("D04-01 actual browser PNG dimensions, layer pixels, rotation, missing assets, UI-free output and cancellation (offline fixtures only)",
     { skip: !chrome, timeout: 45000 }, async () => {
     const source = `
 import { renderCompositionImages } from './src/lib/composition/persistence/render-image.ts';
@@ -58,15 +58,15 @@ window.__d04result = (async () => {
  const wardrobe={mode:'demo',ownerUserId:'offline',assets:items.map(i=>({itemId:i.itemId,ownerUserId:'offline',name:i.name,category:i.category,resourceId:i.resourceId,ownership:'owned',status:'active'})),visuals:{red:{src:'/mock/d02/red.svg',transparent:true},blue:{src:'/mock/d02/blue.svg',transparent:true}}};
  const pair=await renderCompositionImages(snapshot,wardrobe);
  const pixels=async(blob)=>{const image=await createImageBitmap(blob);const c=document.createElement('canvas');c.width=image.width;c.height=image.height;const ctx=c.getContext('2d');ctx.drawImage(image,0,0);const p=(x,y)=>Array.from(ctx.getImageData(x,y,1,1).data);const out={width:c.width,height:c.height,center:p(c.width/2,c.height/2),vertical:p(540,795),horizontal:p(660,675)};image.close();return out;};
- const preview=await pixels(pair.preview),cover=await pixels(pair.cover);
+ const preview=await pixels(pair.preview),hasCover="cover" in pair;
  const rotated=await renderCompositionImages({...snapshot,items:[{...items[0],rotation:90}]},wardrobe);
- let missing=false,cors=false,font=false,cancelled=false;
+ let missing=false,cors=false,fontIndependent=false,cancelled=false;
  try{await renderCompositionImages(snapshot,{...wardrobe,visuals:{...wardrobe.visuals,red:{src:'/mock/d02/missing.svg',transparent:true}}});}catch{missing=true;}
  try{await renderCompositionImages(snapshot,{...wardrobe,visuals:{...wardrobe.visuals,red:{src:'https://forbidden.invalid/image.png',transparent:true}}});}catch{cors=true;}
  const check=document.fonts.check;document.fonts.check=()=>false;
- try{await renderCompositionImages(snapshot,wardrobe);}catch{font=true;}finally{document.fonts.check=check;}
+ try{await renderCompositionImages(snapshot,wardrobe);fontIndependent=true;}finally{document.fonts.check=check;}
  const ctrl=new AbortController();ctrl.abort();try{await renderCompositionImages(snapshot,wardrobe,ctrl.signal);}catch{cancelled=true;}
- return {preview,cover,rotated:await pixels(rotated.preview),missing,cors,font,cancelled,liveObjectUrls:liveUrls.size};
+ return {preview,hasCover,rotated:await pixels(rotated.preview),missing,cors,fontIndependent,cancelled,liveObjectUrls:liveUrls.size};
 })();`;
     const bundle = await build({ stdin: { contents: source, resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, platform: "browser", format: "iife" });
     const requests = [];
@@ -102,12 +102,12 @@ window.__d04result = (async () => {
         const result = await command("Runtime.evaluate", { expression: "new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{if(window.__d04result){clearInterval(t);window.__d04result.then(resolve,reject);}else if(++n>100){clearInterval(t);reject(Error('fixture not ready'));}},50);})", awaitPromise: true, returnByValue: true });
         assert.equal(result.result?.exceptionDetails, undefined, JSON.stringify({ errors: result.result?.exceptionDetails, exceptions, requests }));
         const data = result.result.result.value;
-        assert.deepEqual([data.cover.width, data.cover.height], [540, 675]);
+        assert.equal(data.hasCover, false);
         assert.deepEqual([data.preview.width, data.preview.height], [1080, 1350]);
         assert.deepEqual(data.preview.center, [255, 0, 0, 255], "red higher layer must cover blue");
         assert.deepEqual(data.rotated.vertical, [255, 0, 0, 255], "rotation and scale must preserve vertical extent");
         assert.deepEqual(data.rotated.horizontal, [255, 255, 255, 255], "rotated narrow extent must remain white");
-        assert.ok(data.missing && data.cors && data.font && data.cancelled);
+        assert.ok(data.missing && data.cors && data.fontIndependent && data.cancelled);
         assert.equal(data.liveObjectUrls, 0, "success and error paths must release temporary image URLs");
         socket.send(JSON.stringify({ id: ++nextId, method: "Browser.close" }));
     } finally {

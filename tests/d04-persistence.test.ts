@@ -107,14 +107,17 @@ test('D04 deleted/revoked/expired/missing assets retain transforms, omit old vis
     const live = { ...saved, snapshot: { ...saved.snapshot, items: saved.snapshot.items.map(i => ({ ...i, source: 'wardrobe' as const })) } };
     assert.equal(hydrateComposition(live, wardrobe).issues[0].status, 'integration_unavailable');
 });
-test('D04 local background is explicitly incomplete, never put in JSON and never marked saved', () => {
+test('D04 background stays dirty until persisted, never embeds the File, and tracks subsequent changes', () => {
     let state = editor();
     state = reduce(state, { type: 'background', file: new File(['local-private'], 'private.png', { type: 'image/png' }) });
     const snapshot = snapshotForSave(state.document, wardrobe);
     assert.equal(snapshot.backgroundPersistence, 'unavailable');
     assert.doesNotMatch(JSON.stringify(snapshot), /local-private|blob:|base64/);
-    assert.equal(snapshot.cover.status, 'unavailable');
+    assert.equal(snapshot.cover, undefined);
+    assert.ok(isEditorDirty(state));
     state = reduce(state, { type: 'persisted', baseline: savedBaseline(state.document, randomUUID()) });
+    assert.equal(isEditorDirty(state), false);
+    state = reduce(state, { type: 'background', file: null });
     assert.ok(isEditorDirty(state));
 });
 test('D04 server validates demo references and refuses forged resources/ownership/live assets', async () => {
@@ -190,7 +193,7 @@ test('D04 offline mock files validate contracts and remain explicit non-persiste
     const saved = SavedCompositionSchema.parse(savedFixture.data);
     assert.deepEqual(fixture('export-b').data, exportComposition(saved, 'B'));
     assert.deepEqual(fixture('export-c-draft').data, exportComposition(saved, 'C'));
-    assert.equal(saved.snapshot.cover.resourceId, null);
+    assert.equal(saved.snapshot.cover?.resourceId, null);
 });
 test('D04 new blank draft is not marked as a saved work', () => {
     const state = editor(), blank = createEditorState(wardrobe.ownerUserId, wardrobe.assets);

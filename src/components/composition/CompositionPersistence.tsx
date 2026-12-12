@@ -1,9 +1,9 @@
 "use client";
-import { useEffect, useRef, useState, type Dispatch } from "react";
-import { Save, FolderOpen } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type Dispatch } from "react";
+import { Save } from "lucide-react";
 import type { EditorState, EditorAction, EditorDocument } from "@/lib/composition/editor";
 import type { WardrobeSnapshot } from "@/lib/composition/demo-assets";
-import { SnapshotSchema, SavedCompositionSchema, type Snapshot, type SavedComposition } from "@/lib/composition/persistence/contracts";
+import { SnapshotSchema, type Snapshot, type SavedComposition } from "@/lib/composition/persistence/contracts";
 import { compositionRequest, getSaved, submitSavedComposition, refreshSavedCompositionPublication } from "@/lib/composition/persistence/client";
 import { compositionPublicationKey, type CommunitySubmissionResult, type PublicationAttempt } from "@/lib/composition/persistence/community";
 import { validatePublicationImage } from "@/lib/composition/persistence/community-upload";
@@ -11,9 +11,8 @@ import { snapshotForSave, savedBaseline } from "@/lib/composition/persistence/ma
 import { GarmentImage } from "./GarmentImage";
 import { useCanvasBackground } from "./useCanvasBackground";
 import { renderCompositionImages } from "@/lib/composition/persistence/render-image";
-import { saveCompositionImages, checkMediaSave } from "@/lib/composition/persistence/media-client";
+import { SaveRejected, saveCompositionImages, checkMediaSave, readSavedCompositionBackground } from "@/lib/composition/persistence/media-client";
 import type { MediaSaveInput } from "@/lib/composition/persistence/media-contracts";
-import { SavedCompositionImages } from "./SavedCompositionImages";
 export function SnapshotPreview({ snapshot, wardrobe, file }: {
     snapshot: Snapshot;
     wardrobe: WardrobeSnapshot;
@@ -32,18 +31,17 @@ interface Props {
     wardrobe: WardrobeSnapshot;
     dirty: boolean;
     dispatch: Dispatch<EditorAction>;
-    onLoad: (record: SavedComposition) => void;
-    onNew: () => void;
+    onLoad: (record: SavedComposition, backgroundFile?: File | null) => void;
     onTitle: (title: string) => void;
 }
-export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoad, onNew, onTitle }: Props) {
-    const [ready, setReady] = useState(false), [checked, setChecked] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
+export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoad, onTitle }: Props) {
+    const [storageReady, setStorageReady] = useState(false), [checked, setChecked] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
     const [databaseMessage, setDatabaseMessage] = useState('');
     const [databaseReadable, setDatabaseReadable] = useState(false);
-    const [record, setRecord] = useState<SavedComposition | null>(null), [records, setRecords] = useState<SavedComposition[] | null>(null);
-    const [name, setName] = useState(''), [busy, setBusy] = useState(false), [saveOpen, setSaveOpen] = useState(false), [listOpen, setListOpen] = useState(false), [omitBackground, setOmitBackground] = useState(false);
+    const [record, setRecord] = useState<SavedComposition | null>(null);
+    const [name, setName] = useState(''), [busy, setBusy] = useState(false), [saveOpen, setSaveOpen] = useState(false), [listOpen, setListOpen] = useState(false);
     const saveDialog = useRef<HTMLDialogElement>(null), listDialog = useRef<HTMLDialogElement>(null), createKey = useRef<string | null>(null), busyRef = useRef(false);
-    const pendingMedia = useRef<{ input: MediaSaveInput; images: { cover: Blob; preview: Blob }; document: EditorDocument } | null>(null);
+    const pendingMedia = useRef<{ input: MediaSaveInput; images: { preview: Blob; background?: File }; document: EditorDocument } | null>(null);
     const [unconfirmed, setUnconfirmed] = useState(false);
     const publicationDialog = useRef<HTMLDialogElement>(null);
     const publicationAttempt = useRef<{ id: string; revision: number; key: string; upload: PublicationAttempt } | null>(null);
@@ -53,6 +51,7 @@ export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoa
     const [publicationImage, setPublicationImage] = useState<File | null>(null), [imageReady, setImageReady] = useState(false), [imageError, setImageError] = useState('');
     const publicationImageUrl = useCanvasBackground(publicationOpen ? publicationImage : null);
     const canvas = state.document.canvases[state.activeCanvasId];
+    const ready = databaseReadable && storageReady;
     let preview: Snapshot | null = null;
     try {
         preview = snapshotForSave(state.document, wardrobe);
@@ -64,13 +63,13 @@ export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoa
             databaseMessage?: string;
             storageConfigured?: boolean;
         }>('/capabilities');
-        const usable = data.databaseReady && data.storageConfigured === true;
-        setReady(usable); setDatabaseReadable(data.databaseReady);
-        setDatabaseMessage(data.storageConfigured === true ? '暂时无法保存搭配，请稍后重试。您的当前编辑仍保留在页面中。' : '图片保存服务暂时不可用，请稍后重试。');
+        setStorageReady(data.storageConfigured === true);
+        setDatabaseReadable(data.databaseReady);
+        setDatabaseMessage(!data.databaseReady ? '搭配库暂时不可用，请稍后重试。' : '作品图片存储暂不可用，请稍后重试。');
         return data.databaseReady;
     }
-    catch (e) {
-        setReady(false); setDatabaseReadable(false);
+    catch {
+        setStorageReady(false); setDatabaseReadable(false);
         setDatabaseMessage('暂时无法连接保存服务，请确认已登录后重试。');
         setError('暂时无法连接保存服务，请稍后重试。');
         return false;
@@ -91,32 +90,38 @@ export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoa
         publicationDialog.current?.showModal();
     else
         publicationDialog.current?.close(); }, [publicationOpen]);
-    async function refresh() { setError(''); setRecords(null); if (!await check())
-        return; try {
-        const data = await compositionRequest<unknown[]>('');
-        setRecords(data.map(v => SavedCompositionSchema.parse(v)));
+    function openSave() { setError(''); setName(pendingMedia.current?.input.name ?? record?.name ?? '未命名搭配'); setSaveOpen(true); }
+    function syncLocation(id?: string) {
+        const url = new URL(window.location.href);
+        if (id) url.searchParams.set("open", id);
+        else url.searchParams.delete("open");
+        window.history.replaceState(window.history.state, "", url);
     }
-    catch (e) {
-        setError(e instanceof Error ? e.message : '读取失败');
-    } }
-    function openSave() { setError(''); setName(pendingMedia.current?.input.name ?? record?.name ?? '未命名搭配'); setOmitBackground(false); setSaveOpen(true); }
     async function save() {
         if (busyRef.current || !ready || !preview)
             return;
-        if (!pendingMedia.current && canvas.backgroundImagePreview && !omitBackground) {
-            setError('自选背景暂不能保存，请确认不包含背景图片，或取消保存。');
-            return;
-        }
         busyRef.current = true;
         setBusy(true);
         setError('');
-        const document: EditorDocument = structuredClone(state.document), snapshot = SnapshotSchema.parse(preview);
+        const document: EditorDocument = structuredClone(state.document);
+        // structuredClone copies File objects; restore the live File references so dirty-state
+        // comparison sees the exact same background object after a successful save.
+        for (const [canvasId, currentCanvas] of Object.entries(state.document.canvases)) {
+            if (document.canvases[canvasId]) {
+                document.canvases[canvasId].backgroundImagePreview = currentCanvas.backgroundImagePreview;
+            }
+        }
+        const snapshot = SnapshotSchema.parse(preview);
         createKey.current ??= crypto.randomUUID();
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 120000);
         try {
             if (!pendingMedia.current) {
-                const images = await renderCompositionImages(snapshot, wardrobe, controller.signal);
+                const rendered = await renderCompositionImages(snapshot, wardrobe, controller.signal, canvas.backgroundImagePreview);
+                const images = {
+                    preview: rendered.preview,
+                    ...(canvas.backgroundImagePreview ? { background: canvas.backgroundImagePreview } : {}),
+                };
                 pendingMedia.current = { document, images, input: { name: name.trim(), snapshot,
                     operationId: crypto.randomUUID(), clientRequestId: createKey.current,
                     compositionId: record?.compositionId ?? null, revision: record?.revision ?? null } };
@@ -126,13 +131,18 @@ export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoa
             const saved = await saveCompositionImages(attempt.input, attempt.images, controller.signal);
             setRecord(saved);
             onTitle(saved.name);
+            syncLocation(saved.compositionId);
             dispatch({ type: 'persisted', baseline: savedBaseline(attempt.document, saved.compositionId) });
-            setNotice(attempt.input.snapshot.backgroundPersistence === 'unavailable' ? '私人布局、纯色封面与预览已保存；本地背景图片未保存。未投稿社区。' : '私人布局、封面与预览已保存，未投稿社区。');
+            setNotice(attempt.images.background ? '作品图片、布局和自定义背景已保存；重新打开时会恢复背景。未投稿社区。' : '作品图片和布局已保存。未投稿社区。');
             pendingMedia.current = null; setUnconfirmed(false);
             setSaveOpen(false);
-            setRecords(null);
+
         }
         catch (e) {
+            if (e instanceof SaveRejected) {
+                pendingMedia.current = null;
+                setUnconfirmed(false);
+            }
             setError(e instanceof Error ? e.message : '保存失败，未标记成功');
         }
         finally {
@@ -149,13 +159,14 @@ export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoa
             const saved = await checkMediaSave({ operationId: attempt.input.operationId, clientRequestId: attempt.input.clientRequestId, compositionId: attempt.input.compositionId });
             if (!saved) { setError('尚未确认保存结果，请先查询或核对我的搭配，避免重复保存。'); return; }
             setRecord(saved); onTitle(saved.name);
+            syncLocation(saved.compositionId);
             dispatch({ type: 'persisted', baseline: savedBaseline(attempt.document, saved.compositionId) });
-            pendingMedia.current = null; setUnconfirmed(false); setSaveOpen(false); setRecords(null);
-            setNotice('回查确认私人作品及图片已保存，未投稿社区。');
+            pendingMedia.current = null; setUnconfirmed(false); setSaveOpen(false);
+            setNotice(saved.snapshot.backgroundPersistence === 'ready' ? '回查确认搭配和自定义背景已保存。' : '回查确认搭配已保存。未投稿社区。');
         } catch (e) { setError(e instanceof Error ? e.message : '回查尚未完成'); }
         finally { busyRef.current = false; setBusy(false); }
     }
-    async function open(id: string) {
+    const open = useCallback(async (id: string) => {
         if (pendingMedia.current) { setError('请先回查本次保存，或核实后结束等待，再打开作品。'); return; }
         if (busyRef.current)
             return;
@@ -166,13 +177,15 @@ export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoa
         setError('');
         try {
             const saved = await getSaved(id);
-            onLoad(saved);
+            const backgroundFile = await readSavedCompositionBackground(saved);
+            onLoad(saved, backgroundFile);
             setRecord(saved);
             onTitle(saved.name);
+            syncLocation(saved.compositionId);
             createKey.current = null;
             setListOpen(false);
 
-            setNotice(saved.snapshot.backgroundPersistence === 'unavailable' ? '已恢复搭配；上次自选背景未保存，已使用纯色背景。' : saved.snapshot.media ? '已恢复搭配，正在加载已保存图片。' : '已恢复旧作品布局；该版本尚无封面和预览。');
+            setNotice(saved.snapshot.backgroundPersistence === 'unavailable' ? '已恢复搭配；该历史版本的自选背景未持久化。' : saved.snapshot.backgroundPersistence === 'ready' ? '已恢复搭配和自定义背景。' : '已恢复搭配布局。');
         }
         catch (e) {
             setError(e instanceof Error ? e.message : '读取失败；原画布已保留。');
@@ -181,7 +194,17 @@ export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoa
             busyRef.current = false;
             setBusy(false);
         }
-    }
+    }, [dirty, onLoad, onTitle]);
+    const initialOpen = useRef(false);
+    useEffect(() => {
+        if (initialOpen.current) return;
+        initialOpen.current = true;
+        const id = new URLSearchParams(window.location.search).get("open");
+        if (id && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)) {
+            setListOpen(true);
+            void open(id);
+        }
+    }, [open]);
     function openPublication() {
         if (!record || busyRef.current) return;
         setListOpen(false);
@@ -218,37 +241,31 @@ export function CompositionPersistence({ state, wardrobe, dirty, dispatch, onLoa
     }
     return <>
     <button type="button" onClick={openSave} disabled={busy} style={{ backgroundColor: 'var(--color-primary)', color: 'white' }} className="inline-flex px-3"><Save className="h-3.5 w-3.5"/>保存搭配</button>
-    <button type="button" disabled={busy} onClick={() => { setListOpen(true); void refresh(); }} className="inline-flex px-3"><FolderOpen className="h-3.5 w-3.5"/>我的搭配</button>
     <button type="button" disabled={!record || busy} onClick={openPublication} title={record ? '预览最近保存的作品并确认投稿' : '请先保存私人搭配'} className="inline-flex px-3">投稿社区</button>
     <span className="w-full text-[10px] text-slate-500" role="status">{record ? `最近保存：${new Date(record.updatedAt).toLocaleString()} · 版本${record.revision}` : checked && !ready ? '暂时无法保存，请稍后重试' : '作品仅在您确认保存后存入我的搭配'}{notice && ' · ' + notice}</span>
     <dialog ref={saveDialog} aria-labelledby="save-composition-title" onCancel={e => { e.preventDefault(); if (!busy)
         setSaveOpen(false); }} className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl bg-[#f7fbff] p-5 text-[var(--color-primary-deep)] shadow-xl backdrop:bg-slate-900/20">
       <h2 id="save-composition-title" className="text-lg font-semibold">{record ? '更新搭配' : '保存搭配'}</h2>
-      {saveOpen && preview && <div className="my-4"><SnapshotPreview snapshot={pendingMedia.current?.input.snapshot ?? preview} wardrobe={wardrobe} file={pendingMedia.current || omitBackground ? null : canvas.backgroundImagePreview}/></div>}
       <label className="block text-sm">搭配名称<input autoComplete="off" aria-label="搭配名称" value={name} maxLength={80} disabled={busy || unconfirmed} onChange={e => setName(e.target.value)} className="mt-2 w-full rounded-xl border border-blue-100 bg-white p-3 text-slate-700"/></label>
-      <p className="mt-3 text-xs leading-5 text-slate-500">保存搭配及图片，仅自己可见。自选背景图片暂不能保存。</p>
+      <p className="mt-3 text-xs leading-5 text-slate-500">作品图片和可编辑布局将一起保存，仅自己可见。自定义背景会随作品恢复。</p>
       {unconfirmed && !busy && <p role="alert" className="mt-3 text-xs text-amber-800">上次保存结果尚未确认。请先查询结果；再次尝试时将沿用上次提交的内容，不包含之后的修改。</p>}
       {unconfirmed && !busy && <button type="button" disabled={busy} onClick={() => void recoverMediaSave()} className="mt-2 rounded-xl bg-white px-4 py-2">回查本次保存</button>}
       {unconfirmed && !busy && <button type="button" disabled={busy} onClick={() => {
-          if (!window.confirm('服务器可能仍在处理，图片暂不删除。请先在“我的搭配”核实原作品。结束等待后不会自动重传，继续？')) return;
+          if (!window.confirm('服务器可能仍在处理。请先在“我的搭配”核实原作品。结束等待后不会自动重传，继续？')) return;
           pendingMedia.current = null; setUnconfirmed(false); setSaveOpen(false); createKey.current = null;
-          setNotice('已停止重试，请在作品列表核实原操作结果。未删除图片，未标记保存成功。');
+          setNotice('已停止重试，请在作品列表核实原操作结果。未标记保存成功。');
       }} className="ml-2 mt-2 rounded-xl bg-white px-4 py-2">核实后结束等待</button>}
-      {canvas.backgroundImagePreview && <label className="mt-3 flex items-start gap-2 text-xs leading-5"><input type="checkbox" checked={omitBackground} disabled={busy} onChange={e => setOmitBackground(e.target.checked)}/>我确认仅保存布局和纯色背景，本地背景图片不会保存，重新打开后无法恢复。</label>}
       {!ready && <p role="note" className="mt-3 text-xs leading-5 text-amber-800">{databaseMessage || '暂时无法保存搭配，请稍后重试。'}</p>}
       {!preview && <p role="alert">画布数据无效，无法保存。</p>}
       {error && <p role="alert" className="mt-3 text-xs text-rose-700">{error}</p>}
-      <div className="mt-5 flex flex-wrap justify-end gap-2"><button type="button" disabled={busy} onClick={() => setSaveOpen(false)} className="rounded-xl bg-white px-4 py-2">取消</button><button type="button" onClick={() => void check()} disabled={busy} className="rounded-xl bg-white px-4 py-2">重试连接</button><button type="button" disabled={busy || !ready || !name.trim() || !preview || !!canvas.backgroundImagePreview && !omitBackground} onClick={() => void save()} className="rounded-xl bg-blue-500 px-4 py-2 text-white disabled:opacity-40">{busy ? '保存中…' : record ? '更新原搭配' : '确认保存'}</button></div>
+      <div className="mt-5 flex flex-wrap justify-end gap-2"><button type="button" disabled={busy} onClick={() => setSaveOpen(false)} className="rounded-xl bg-white px-4 py-2">取消</button><button type="button" onClick={() => void check()} disabled={busy} className="rounded-xl bg-white px-4 py-2">重试连接</button><button type="button" disabled={busy || !ready || !name.trim() || !preview} onClick={() => void save()} className="rounded-xl bg-blue-500 px-4 py-2 text-white disabled:opacity-40">{busy ? '保存中…' : record ? '更新原搭配' : '确认保存'}</button></div>
     </dialog>
-    <dialog ref={listDialog} aria-labelledby="my-compositions-title" onCancel={e => { e.preventDefault(); if (!busy)
-        setListOpen(false); }} className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-3xl bg-[#f7fbff] p-5 text-[var(--color-primary-deep)] shadow-xl backdrop:bg-slate-900/20">
-      <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="my-compositions-title" className="text-lg font-semibold">我的搭配</h2><button type="button" disabled={busy} onClick={() => setListOpen(false)} className="rounded-xl bg-white px-4 py-2">关闭</button></div>
-    {record && <details className="w-full rounded-xl border border-blue-100 bg-white/60 p-3"><summary className="cursor-pointer text-xs">最近保存版本的私人封面与预览</summary><div className="max-w-md"><SavedCompositionImages saved={record}/></div></details>}
-      <div className="my-4 flex flex-wrap gap-2 text-xs"><button type="button" disabled={busy} onClick={() => void refresh()} className="rounded-xl bg-white px-4 py-2">刷新列表</button><button type="button" disabled={busy || unconfirmed} onClick={() => { if ((dirty || !record && createKey.current) && !window.confirm('开始新搭配会清空当前未保存内容。若上次保存结果未知，请先刷新列表核实。继续？'))
-        return; onNew(); setRecord(null); onTitle('今日搭配'); createKey.current = null; setNotice(''); setListOpen(false); }} className="rounded-xl bg-white px-4 py-2">新建空白搭配</button></div>
-      {!ready && <p role="note" className="text-sm leading-6 text-slate-600">{databaseMessage || '暂时无法读取您的搭配，请稍后重试。'}</p>}
-      {error && <p role="alert" className="my-3 text-xs text-rose-700">{error}</p>}
-      {databaseReadable && records && <><p className="mb-3 text-xs text-slate-500">最近100项；列表为布局示意，打开作品可查看私人封面和预览。</p><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{records.map(saved => <button key={saved.compositionId} type="button" disabled={busy} onClick={() => void open(saved.compositionId)} className="rounded-2xl border border-blue-100 bg-white p-3 text-left"><SnapshotPreview snapshot={SnapshotSchema.parse(saved.snapshot)} wardrobe={wardrobe}/><p className="mt-2 truncate text-sm">{saved.name}</p><p className="mt-1 text-[10px] text-slate-500">{saved.snapshot.items.length}件 · 已保存布局 · v{saved.revision}<br />{new Date(saved.updatedAt).toLocaleString()}<br />{saved.snapshot.media ? '封面和预览已保存' : '旧作品尚无封面'}</p></button>)}</div>{!records.length && <p className="py-8 text-center text-sm text-slate-500">暂无已保存搭配</p>}</>}
+    <dialog ref={listDialog} aria-label="恢复搭配" onCancel={e => { if (busy) e.preventDefault(); else setListOpen(false); }}
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl bg-white p-6 text-sm shadow-xl backdrop:bg-slate-900/20">
+      {busy ? <p role="status">正在恢复搭配和背景…</p> : <>
+        <p role="alert">{error || "无法打开搭配，请刷新列表后重试。"}</p>
+        <button type="button" className="mt-4 rounded-xl bg-blue-50 px-4 py-2" onClick={() => setListOpen(false)}>关闭</button>
+      </>}
     </dialog>
     <dialog ref={publicationDialog} aria-labelledby="composition-publication-title" onCancel={e => { e.preventDefault(); if (!busy) setPublicationOpen(false); }} className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl bg-[#f7fbff] p-5 text-[var(--color-primary-deep)] shadow-xl backdrop:bg-slate-900/20">
       <h2 id="composition-publication-title" className="text-lg font-semibold">投稿社区 · 独立确认</h2>

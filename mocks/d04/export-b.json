@@ -4,7 +4,7 @@
   "data": {
     "target": "B",
     "readiness": "pending_integration",
-    "reason": "演示素材不可作为授权AI参考；封面和预览存储未接入",
+    "reason": "演示素材不可作为授权AI参考，B用途授权尚未接通",
     "composition": {
       "compositionId": "00000000-0000-4000-8000-000000000004",
       "ownerUserId": "mock-user-1",
