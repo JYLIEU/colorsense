@@ -4,13 +4,13 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { getAuthToken } from "@/lib/client/api";
 import {
-  ACCESSORY_MATERIALS,
   CLOTHING_MATERIALS_BY_THICKNESS,
   SEASON_TAGS,
   SEASON_TAG_LABELS,
   WARDROBE_THICKNESS,
   WARDROBE_THICKNESS_LABELS,
   isClothingCategory,
+  nonClothingMaterials,
   thicknessOfMaterial,
   type WardrobeItem,
 } from "@/lib/wardrobe-types";
@@ -153,7 +153,7 @@ export function ItemPatchModal({ item, onClose, onSaved }: ItemPatchModalProps) 
                 disabled={saving}
               >
                 <option value="">选填（不映射薄厚）</option>
-                {ACCESSORY_MATERIALS.map((value) => (
+                {nonClothingMaterials(item.category).map((value) => (
                   <option key={value} value={value}>
                     {value}
                   </option>

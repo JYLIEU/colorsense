@@ -43,6 +43,25 @@ export const SEASON_TAG_LABELS: Record<WardrobeSeasonTag, string> = {
   universal: "四季通用",
 };
 
+// --- A04 版型候选：由 mask bbox 高/宽比推算，用户可修正 ---
+export const FIT_TYPES = ["short", "regular", "long"] as const;
+export type FitType = (typeof FIT_TYPES)[number];
+
+export const FIT_TYPE_LABELS: Record<FitType, string> = {
+  short: "短款",
+  regular: "常规",
+  long: "长款",
+};
+
+// --- A04 图案候选：由主色量化分布推算，用户可修正 ---
+export const PATTERN_TYPES = ["solid", "patterned"] as const;
+export type PatternType = (typeof PATTERN_TYPES)[number];
+
+export const PATTERN_TYPE_LABELS: Record<PatternType, string> = {
+  solid: "纯色",
+  patterned: "印花/图案",
+};
+
 // --- 薄厚：不落库，由材质自动映射 ---
 export const WARDROBE_THICKNESS = ["light", "medium", "heavy"] as const;
 export type WardrobeThickness = (typeof WARDROBE_THICKNESS)[number];
@@ -88,8 +107,76 @@ export const CLOTHING_MATERIALS_BY_THICKNESS: Record<WardrobeThickness, readonly
   heavy: ["毛呢", "羊毛", "羊羔绒", "粗针织", "羽绒", "抓绒", "仿皮草", "皮毛一体", "重磅牛仔"],
 };
 
-/** 鞋/包/配饰材质（选填，不映射薄厚） */
-export const ACCESSORY_MATERIALS = ["皮革", "人造革", "帆布", "斜纹布", "橡胶", "金属"] as const;
+/** 鞋类材质（选填，不映射薄厚） */
+export const SHOE_MATERIALS = [
+  "牛皮",
+  "羊皮",
+  "麂皮/反绒皮",
+  "漆皮",
+  "人造革",
+  "帆布",
+  "网面",
+  "飞织/针织",
+  "橡胶",
+  "EVA/发泡底",
+  "金属点缀",
+] as const;
+
+/** 包袋材质（选填，不映射薄厚） */
+export const BAG_MATERIALS = [
+  "牛皮",
+  "羊皮",
+  "麂皮/反绒皮",
+  "人造革",
+  "帆布",
+  "尼龙",
+  "斜纹布",
+  "编织",
+  "草编",
+  "丝绒",
+  "金属",
+] as const;
+
+/** 配饰材质（选填，不映射薄厚；帽/围巾/腰带/首饰/眼镜等） */
+export const ACCESSORY_MATERIALS = [
+  "金属",
+  "合金",
+  "珍珠",
+  "水晶",
+  "亚克力/树脂",
+  "皮革",
+  "帆布",
+  "羊毛/羊绒",
+  "真丝",
+  "丝绒",
+  "橡胶",
+  "尼龙",
+] as const;
+
+/** 类别未定时的兜底材质表：三张非服装表的并集（去重） */
+export const DEFAULT_MATERIALS: readonly string[] = Array.from(
+  new Set([...SHOE_MATERIALS, ...BAG_MATERIALS, ...ACCESSORY_MATERIALS]),
+);
+
+/**
+ * 非服装类按品类取材质候选：鞋→鞋材（皮/帆布/网面/橡胶底…）、包→包材
+ * （皮/尼龙/编织…）、配饰→配饰材（金属/珍珠/羊毛…）。类别未定或非枚举值
+ * 时用并集兜底。服装类走 CLOTHING_MATERIALS_BY_THICKNESS，不走这里。
+ */
+export function nonClothingMaterials(
+  category: WardrobeCategory | "" | null | undefined,
+): readonly string[] {
+  switch (category) {
+    case "shoes":
+      return SHOE_MATERIALS;
+    case "bag":
+      return BAG_MATERIALS;
+    case "accessories":
+      return ACCESSORY_MATERIALS;
+    default:
+      return DEFAULT_MATERIALS;
+  }
+}
 
 export const MATERIAL_THICKNESS: Record<string, WardrobeThickness> = {
   // light
@@ -132,6 +219,25 @@ export function thicknessOfMaterial(material: string): WardrobeThickness | "" {
   return found ?? "";
 }
 
+// --- 拥有状态（A05 实体衣橱与心愿清单；D 契约三态：全部/已拥有/心愿清单） ---
+// 双表下由表区分：cs_wardrobe_items = owned，cs_wardrobe_wishlist = wished；
+// ownership 由 API 层投影，真实推荐只取 owned（GET /api/wardrobe 默认 scope=owned）。
+export const WARDROBE_OWNERSHIPS = ["owned", "wished"] as const;
+export type WardrobeOwnership = (typeof WARDROBE_OWNERSHIPS)[number];
+
+export const WARDROBE_OWNERSHIP_LABELS: Record<WardrobeOwnership, string> = {
+  owned: "已拥有",
+  wished: "心愿清单",
+};
+
+/** GET /api/wardrobe 的查询范围：默认 owned（真实推荐链路零改动）。 */
+export const WARDROBE_SCOPES = ["owned", "wished", "all"] as const;
+export type WardrobeScope = (typeof WARDROBE_SCOPES)[number];
+
+// --- 来源（A02 预留：本阶段只有 local，community 留给 A08 社区导入） ---
+export const WARDROBE_SOURCE_TYPES = ["local", "community"] as const;
+export type WardrobeSourceType = (typeof WARDROBE_SOURCE_TYPES)[number];
+
 // --- 衣橱单品（完整形态，前端展示用） ---
 export const WardrobeItemSchema = z.object({
   id: z.string(),
@@ -144,6 +250,16 @@ export const WardrobeItemSchema = z.object({
   imageUrl: z.string(),
   material: z.string().default(""),
   occasions: z.array(z.string()).default([]),
+  // A04：原图裁剪（与标准化卡片 imageUrl 分开保存）
+  cropImageUrl: z.string().optional(),
+  secondaryColorHex: z.string().optional(),
+  fitType: z.enum(FIT_TYPES).optional(),
+  patternType: z.enum(PATTERN_TYPES).optional(),
+  brand: z.string().optional(),
+  // A05：拥有状态（API 层投影，实体衣橱=owned / 心愿单=wished）与来源
+  ownership: z.enum(WARDROBE_OWNERSHIPS).optional(),
+  sourceType: z.enum(WARDROBE_SOURCE_TYPES).optional(),
+  sourcePostId: z.string().optional(),
   createdAt: z.string().optional(),
 });
 export type WardrobeItem = z.infer<typeof WardrobeItemSchema>;

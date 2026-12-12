@@ -42,11 +42,24 @@ for name, idx, note in CASES:
         continue
     d = r.json()
     print(f"  success={d['success']} persons={len(d['persons'])} selected={d['personSelected']} "
-          f"fallback={d['fallbackUsed']} durationMs={d['durationMs']}")
+          f"fallback={d['fallbackUsed']} durationMs={d['durationMs']} imageSize={d.get('imageSize')}")
+    assert d.get("imageSize") == {"width": img.width, "height": img.height}, \
+        f"imageSize={d.get('imageSize')} 应等于发送尺寸 {img.size}"
     for i in d["items"]:
         png = i.get("maskPng", "")
         print(f"  item: {i['category']} labels={i['rawLabels']} ratio={i['maskRatio']} "
               f"color={i.get('dominantColor')} bbox={i['bbox']} pngBytes={len(png) * 3 // 4}")
+
+# imageSize 校验：发送未缩放大图，服务端应封顶到 1536 并回传封顶后尺寸
+print("\n== imageSize 校验（原图 3000x4500，预期 1024x1536）==")
+r = requests.post(f"{BASE}/parse",
+                  files={"image": ("worn03-raw.jpg", (IMG_DIR / "worn03.jpg").read_bytes(), "image/jpeg")},
+                  data={"personIndex": "0"}, timeout=180)
+d = r.json()
+print(f"  status={r.status_code} imageSize={d.get('imageSize')}")
+assert d.get("imageSize") == {"width": 1024, "height": 1536}, \
+    f"服务端封顶尺寸应为 1024x1536，实际 {d.get('imageSize')}"
+print("  OK")
 
 # 边界用例
 print("\n== 边界 ==")

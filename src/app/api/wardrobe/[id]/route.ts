@@ -55,7 +55,10 @@ export async function PATCH(request: Request, { params }: { params: { id: string
 
   const name = asString(root.name);
   const category = normalizeCategory(root.category);
-  const colorHex = /^#[0-9A-Fa-f]{6}$/.test(asString(root.colorHex)) ? asString(root.colorHex) : "";
+  // 统一小写后落库，与重复检测（category + color_hex 精确匹配）保持一致
+  const colorHex = /^#[0-9A-Fa-f]{6}$/.test(asString(root.colorHex))
+    ? asString(root.colorHex).toLowerCase()
+    : "";
   const seasonTags = normalizeSeasonTags(root.seasonTag);
   const material = asString(root.material);
   const occasions = asStringList(root.occasions);

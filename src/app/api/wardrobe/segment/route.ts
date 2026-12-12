@@ -4,7 +4,7 @@ import { verifyAuth } from "@/lib/auth-server";
 export const runtime = "nodejs";
 
 const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
-// 与推理服务 /segment 的衣橱品类一致：服装类走 u2net_cloth_seg，鞋/包/配饰走 isnet-general-use
+// 与推理服务 /segment 的衣橱品类一致（做参数校验）；抠图统一走 isnet-general-use
 const ALLOWED_CATEGORIES = new Set(["top", "bottom", "outerwear", "shoes", "bag", "accessories"]);
 const MAX_BYTES = 10 * 1024 * 1024; // 与推理服务 /segment 的上限一致
 

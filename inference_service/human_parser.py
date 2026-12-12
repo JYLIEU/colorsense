@@ -18,6 +18,8 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image
 
+from postprocess import _to_alpha, extract_attributes, fill_holes, make_card, make_crop
+
 BASE_DIR = Path(__file__).resolve().parent
 SCHP_MODEL_PATH = BASE_DIR / "models" / "schp_lip20_int8.onnx"
 SCHP_INPUT_SIZE = 473
@@ -133,7 +135,7 @@ def detect_persons(seg: np.ndarray) -> tuple[list[dict[str, object]], np.ndarray
     return candidates, labels
 
 
-def _query_dominant_color(rgb: np.ndarray, mask: np.ndarray) -> str | None:
+def query_dominant_color(rgb: np.ndarray, mask: np.ndarray) -> str | None:
     """mask 内像素取中位数颜色 → hex；像素不足返回 None。"""
     pixels = rgb[mask]
     if len(pixels) < 32:
@@ -142,33 +144,13 @@ def _query_dominant_color(rgb: np.ndarray, mask: np.ndarray) -> str | None:
     return "#{:02X}{:02X}{:02X}".format(*(int(round(v)) for v in median))
 
 
-def _crop_mask_png(rgb: np.ndarray, mask: np.ndarray) -> tuple[str, list[int]] | None:
-    """mask 的 bbox 区域裁剪成透明背景 PNG（base64 data URI）；mask 太小返回 None。"""
-    ys, xs = np.where(mask)
-    if len(ys) < 32:
-        return None
-    x0, x1 = int(xs.min()), int(xs.max())
-    y0, y1 = int(ys.min()), int(ys.max())
-    crop_rgb = rgb[y0:y1 + 1, x0:x1 + 1]
-    crop_mask = mask[y0:y1 + 1, x0:x1 + 1]
-
-    # 轻微腐蚀（3x3，1 次）去锯齿边缘再采样，空了就退回原 mask
-    eroded = cv2.erode(crop_mask.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=1) > 0
-    sample_mask = eroded if eroded.sum() >= 32 else crop_mask
-
-    rgba = np.dstack([crop_rgb, (crop_mask * 255).astype(np.uint8)])
-    pil = Image.fromarray(rgba, mode="RGBA")
-    buf = io.BytesIO()
-    pil.save(buf, format="PNG")
-    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
-    return f"data:image/png;base64,{b64}", [x0, y0, x1 - x0 + 1, y1 - y0 + 1]
-
-
 def extract_items(seg: np.ndarray, rgb: np.ndarray, person_mask: np.ndarray | None) -> list[dict[str, object]]:
-    """从部位图按品类聚合出单品列表。
+    """从部位图按品类聚合出单品列表（A02 拆解 + A04 后处理）。
 
     person_mask 非 None 时（穿着照），只取该人物连通域内的标签；为 None 时
-    （平铺图）取全图。每类出一件（左右鞋/配饰各合并）。
+    （平铺图）取全图。每类出一件（左右鞋/配饰各合并）。每件产出：
+    cardPng（标准化卡片，保存用）/ cropJpg（原图裁剪）/ 属性候选（主色 +
+    辅色 + 版型 + 图案）。
     """
     h, w = seg.shape
     total = float(h * w)
@@ -182,21 +164,32 @@ def extract_items(seg: np.ndarray, rgb: np.ndarray, person_mask: np.ndarray | No
         ratio = float(cat_mask.sum() / total)
         if ratio < ITEM_MIN_RATIO:
             continue
-        png = _crop_mask_png(rgb, cat_mask)
-        if png is None:
+        # A03：空洞补全（袖下/腋下等被压住的区域，cv2.inpaint 从边缘真实像素
+        # 插值；大领口等结构性开口保留不补）→ 后续卡片/裁剪/主色/属性统一用它
+        filled = fill_holes(rgb, cat_mask)
+        item_rgb, item_mask = filled if filled is not None else (rgb, cat_mask)
+        # A04：修边 + 卡片标准化（返回 refined bbox）
+        card = make_card(item_rgb, item_mask)
+        if card is None:
             continue
-        mask_png, bbox = png
+        card_png, bbox = card
         raw = [LIP_LABELS[i] for i in label_ids if (region == i).any()]
         item: dict[str, object] = {
             "category": category,
             "rawLabels": raw,
             "bbox": bbox,
             "maskRatio": round(ratio, 4),
-            "maskPng": mask_png,
+            "cardPng": card_png,
         }
-        color = _query_dominant_color(rgb, cat_mask)
+        # A04：原图裁剪（与卡片图分开保存）
+        crop = make_crop(item_rgb, item_mask)
+        if crop:
+            item["cropJpg"] = crop
+        color = query_dominant_color(item_rgb, _to_alpha(item_mask) >= 128)
         if color:
             item["dominantColor"] = color
+        # A04：属性候选（辅色/版型/图案，全部可由用户修正）
+        item.update(extract_attributes(item_rgb, item_mask, category))
         items.append(item)
     return items
 
@@ -206,13 +199,15 @@ def parse(image: Image.Image, person_index: int | None = None) -> dict[str, obje
     seg = run_schp(image)
     rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
     persons, comp_labels = detect_persons(seg)
+    # bbox/坐标均基于 parse 实际处理的尺寸（调用方可能已封顶缩放），一并返回供前端对齐
+    image_size = {"width": int(seg.shape[1]), "height": int(seg.shape[0])}
 
     if not persons:
         # 平铺图（无身体部位）或 SCHP 整图无输出：全图取服装单品
         items = extract_items(seg, rgb, None)
-        return {"persons": [], "items": items, "personSelected": None}
+        return {"persons": [], "items": items, "personSelected": None, "imageSize": image_size}
 
     selected = persons[min(person_index or 0, len(persons) - 1)]
     person_mask = comp_labels == selected["componentId"]
     items = extract_items(seg, rgb, person_mask)
-    return {"persons": persons, "items": items, "personSelected": selected["id"]}
+    return {"persons": persons, "items": items, "personSelected": selected["id"], "imageSize": image_size}

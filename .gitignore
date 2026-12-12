@@ -216,3 +216,10 @@ experiments/**/results/
 
 # Local tool runtime
 .tools/
+
+# 本地调试产物（不入库，删了就别再生成）
+inference_service/_*.py
+inference_service/_mgt_out/
+inference_service/_mgt_repo/
+_old_import_page.tsx
+docs/mgt_compare.png

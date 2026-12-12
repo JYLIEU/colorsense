@@ -8,6 +8,18 @@ from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
 
+# rembg → pymatting → numba JIT：numba 编译缓存用原子写入（先写临时文件再
+# rename），临时文件落在模块所在目录（anaconda site-packages）。受限环境下该
+# 目录不可写会让 numba 无限重试并卡死整个 new_session()。三重规避：
+#   1) NUMBA_DISABLE_JIT=1 —— 直接走纯 Python 路径，不产生任何编译缓存
+#      （rembg 默认 alpha_matting=False，pymatting 不参与核心抠图，无性能损失）
+#   2) NUMBA_CACHE_DIR / PYTHONPYCACHEPREFIX 兜底指到可写的临时目录
+_SCRATCH = os.path.join(os.path.expanduser("~"), "AppData", "Local", "Temp", "colorsense_scratch")
+os.makedirs(_SCRATCH, exist_ok=True)
+os.environ.setdefault("NUMBA_DISABLE_JIT", "1")
+os.environ.setdefault("NUMBA_CACHE_DIR", os.path.join(_SCRATCH, "numba"))
+os.environ.setdefault("PYTHONPYCACHEPREFIX", os.path.join(_SCRATCH, "pycache"))
+
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
@@ -16,7 +28,8 @@ from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
 from face_detector import FACE_DETECTOR_MODEL_PATH, MIN_FACE_CONFIDENCE, detect_face_and_extract_skin
-from human_parser import SCHP_MODEL_PATH, parse as parse_human
+from human_parser import SCHP_MODEL_PATH, parse as parse_human, query_dominant_color
+from postprocess import extract_attributes, fill_holes, make_card, make_crop
 from preprocess import load_backend_model, load_metadata, predict_one_crop
 from season_classifier import classify_hex, classify_season
 
@@ -358,11 +371,10 @@ async def diagnose(image: UploadFile = File(...)) -> dict[str, object] | JSONRes
 # --- 衣物抠图（衣橱模块用）---
 
 U2NET_CLOTH_MODEL = "u2net_cloth_seg"
-ISNET_GENERAL_MODEL = "isnet-general-use"  # 通用显著物体模型：鞋/包/配饰等非服装品类用
+ISNET_GENERAL_MODEL = "isnet-general-use"  # 通用显著物体模型：单件直传与生成图再抠统一用它
 CLOTH_CATEGORIES = ("upper", "lower", "full", "attire")
-# 衣橱上传表单的品类：服装类走服装解析模型，鞋/包/配饰走通用显著物体模型
+# 衣橱上传表单的品类（仅做参数校验，不再参与抠图模型路由）
 WARDROBE_CATEGORIES = ("top", "bottom", "outerwear", "shoes", "bag", "accessories")
-WARDROBE_CATEGORY_USES_CLOTH_MODEL = {"top", "bottom", "outerwear"}
 # 衣橱品类 → u2net_cloth_seg 的 cloth_category 参数
 # outerwear 用 attire（upper+lower+full 并集）：长外套既不在 upper 也不在 lower，
 # full（连衣裙语义）会漏主体；实测长西服 top/bottom 双空、旧测 full 输出仅 isnet 的 1/14
@@ -390,16 +402,16 @@ def _general_remover():
 
 
 @app.post("/segment", response_model=None)
-async def segment_image(
+def segment_image(
     image: UploadFile = File(...),
     cloth_category: str = Form("attire"),
     category: str = Form(""),
 ) -> Response:
     """衣橱模块用：识别并抠出衣物，返回透明背景 PNG。
 
-    category 为衣橱品类（top/bottom/outerwear/shoes/bag/accessories），按品类路由模型：
-    服装类用 u2net_cloth_seg，鞋/包/配饰用 isnet-general-use。
-    不传 category 时按旧逻辑用 cloth_category（upper/lower/full/attire）。
+    单件直传统一走 isnet-general-use（通用显著物体检测）：输入多为平铺/挂拍
+    商品图，这正是显著物体检测的训练分布；u2net_cloth_seg 为真人穿着照训练，
+    对平铺图常出现主体残缺。category 仅用于校验与出参，不再参与模型路由。
     """
     request_started_at = perf_counter()
     _trace(
@@ -421,7 +433,7 @@ async def segment_image(
             detail=f"cloth_category 只能是 {', '.join(CLOTH_CATEGORIES)}",
         )
 
-    image_bytes = await image.read()
+    image_bytes = image.file.read()
     _trace(f"Segment upload bytes size={len(image_bytes)}")
 
     if len(image_bytes) > SEGMENT_MAX_BYTES:
@@ -441,30 +453,18 @@ async def segment_image(
         source_image = source_image.resize(target, Image.Resampling.LANCZOS)
 
     try:
-        if category and category not in WARDROBE_CATEGORY_USES_CLOTH_MODEL:
-            # 鞋/包/配饰：通用显著物体模型
-            session, remove_image = _general_remover()
-            used_model = ISNET_GENERAL_MODEL
-        else:
-            session, remove_image = _cloth_remover()
-            used_model = U2NET_CLOTH_MODEL
+        # 统一用通用显著物体模型：平铺/挂拍商品图是其训练分布，输出最完整稳定
+        session, remove_image = _general_remover()
+        used_model = ISNET_GENERAL_MODEL
     except Exception as exc:
-        _trace(f"Cloth segmentation model unavailable: {type(exc).__name__} {exc}")
+        _trace(f"Segmentation model unavailable: {type(exc).__name__} {exc}")
         raise HTTPException(status_code=503, detail="抠图模型不可用，请稍后重试") from exc
 
     try:
-        if used_model == U2NET_CLOTH_MODEL:
-            resolved_cloth_category = (
-                WARDROBE_CATEGORY_TO_CLOTH_CATEGORY[category] if category else cloth_category
-            )
-            cutout = remove_image(
-                source_image, session=session, cloth_category=resolved_cloth_category
-            )
-        else:
-            # isnet 模型不支持 cloth_category 参数
-            cutout = remove_image(source_image, session=session)
+        # isnet 不支持（也不需要）cloth_category 参数
+        cutout = remove_image(source_image, session=session)
     except Exception as exc:
-        _trace(f"Cloth segmentation failed: {type(exc).__name__} {exc}")
+        _trace(f"Segmentation failed: {type(exc).__name__} {exc}")
         traceback.print_exc()
         raise HTTPException(status_code=500, detail="抠图失败，请更换图片重试") from exc
 
@@ -474,9 +474,14 @@ async def segment_image(
     # 透明通道面积占比：供下游判断抠图是否异常（几乎没抠出来 / 几乎全抠）
     alpha_ratio = float((np.asarray(cutout)[:, :, 3] >= 128).mean())
 
-    output_buffer = io.BytesIO()
-    cutout.save(output_buffer, format="PNG")
-    png_bytes = output_buffer.getvalue()
+    # 统一到 800×800 透明卡片（与拆分卡片、生成图同规格），保证同品类视觉大小一致
+    card_uri = _card_png_data_uri(cutout)
+    if card_uri:
+        png_bytes = base64.b64decode(card_uri.split(",", 1)[-1])
+    else:
+        output_buffer = io.BytesIO()
+        cutout.save(output_buffer, format="PNG")
+        png_bytes = output_buffer.getvalue()
 
     _trace(
         f"Segment completed size={source_image.size} out_bytes={len(png_bytes)} "
@@ -495,7 +500,7 @@ async def segment_image(
 
 
 @app.post("/parse", response_model=None)
-async def parse_image(
+def parse_image(
     image: UploadFile = File(...),
     personIndex: int = Form(0),
 ) -> JSONResponse:
@@ -513,7 +518,7 @@ async def parse_image(
     if personIndex < 0:
         raise HTTPException(status_code=400, detail="personIndex 不能为负数")
 
-    image_bytes = await image.read()
+    image_bytes = image.file.read()
     if len(image_bytes) > SEGMENT_MAX_BYTES:
         raise HTTPException(status_code=400, detail="图片不能超过 10MB")
 
@@ -556,21 +561,33 @@ async def parse_image(
             cutout = remove_image(crop, session=session)
             if cutout.mode != "RGBA":
                 cutout = cutout.convert("RGBA")
-            buf = io.BytesIO()
-            cutout.save(buf, format="PNG")
-            b64 = base64.b64encode(buf.getvalue()).decode("ascii")
-            alpha = np.asarray(cutout)[:, :, 3]
+            rgba = np.asarray(cutout)
+            alpha = rgba[:, :, 3]
             if float((alpha >= 128).mean()) > 0.005:
-                items.append(
-                    {
-                        "category": None,  # isnet 不分类，前端让用户选
-                        "rawLabels": ["isnet-foreground"],
-                        "bbox": None,
-                        "maskRatio": round(float((alpha >= 128).mean()), 4),
-                        "maskPng": f"data:image/png;base64,{b64}",
-                    }
-                )
-                fallback_used = "isnet"
+                # A04：降级产物同样走卡片标准化 + 原图裁剪（rgb 需为不透明底）
+                fallback_item: dict[str, object] = {
+                    "category": None,  # isnet 不分类，前端让用户选
+                    "rawLabels": ["isnet-foreground"],
+                    "maskRatio": round(float((alpha >= 128).mean()), 4),
+                }
+                crop_arr = np.asarray(crop.convert("RGB"))
+                # A03：降级产物同样先做空洞补全（isnet 抠图常留袖下/边缘破洞）
+                filled = fill_holes(crop_arr, alpha)
+                if filled is not None:
+                    crop_arr, alpha = filled
+                card = make_card(crop_arr, alpha)
+                if card:
+                    fallback_item["cardPng"], fallback_item["bbox"] = card
+                crop_jpg = make_crop(crop_arr, alpha)
+                if crop_jpg:
+                    fallback_item["cropJpg"] = crop_jpg
+                if "cardPng" in fallback_item:
+                    fallback_item.update(extract_attributes(crop_arr, alpha, None))
+                    color = query_dominant_color(crop_arr, alpha >= 128)
+                    if color:
+                        fallback_item["dominantColor"] = color
+                    items.append(fallback_item)
+                    fallback_used = "isnet"
         except Exception as exc:
             _trace(f"isnet fallback failed: {type(exc).__name__} {exc}")
 
@@ -582,6 +599,7 @@ async def parse_image(
         "items": items,
         "fallbackUsed": fallback_used,
         "personSelected": result["personSelected"],
+        "imageSize": result.get("imageSize"),  # 解析所用尺寸（已封顶），前端按此缩放 bbox 叠加
         "durationMs": round((perf_counter() - request_started_at) * 1000, 1),
     }
     _trace(
@@ -590,3 +608,133 @@ async def parse_image(
         f"duration_ms={(perf_counter() - request_started_at) * 1000:.1f}"
     )
     return JSONResponse(content=response)
+
+
+@app.post("/flat")
+def flat_image(payload: dict) -> JSONResponse:
+    """A03/A07：把已确认导入的单件卡片 → 完整平铺商品图（按需才调 API 省额度）。
+
+    拆分阶段只出真实像素 cardPng；用户在导入页确认要入库的单件，前端回传
+    cardPng + category，此处从 alpha 恢复 mask 后调 Seedream。失败返回降级
+    标记，前端继续用 cardPng 入库（V-A07「不强制生成」）。
+    """
+    card_png = (payload or {}).get("cardPng") or ""
+    category = (payload or {}).get("category")
+    if not isinstance(card_png, str) or not card_png.startswith("data:image/"):
+        raise HTTPException(status_code=400, detail="cardPng 必须是 PNG data URI")
+    if category is not None and not isinstance(category, str):
+        raise HTTPException(status_code=400, detail="category 必须是字符串或 null")
+
+    started = perf_counter()
+    _trace(f"Flat start category={category}")
+    try:
+        from doubao_flat import gen_flat_from_card
+
+        result = gen_flat_from_card(card_png, category)
+    except Exception as exc:
+        _trace(f"flat failed: {type(exc).__name__} {exc}")
+        result = None
+
+    if not result:
+        return JSONResponse(content={"success": False, "fallback": "cardPng", "reason": "生成未返回结果"})
+
+    # 生成图是白底 JPEG；用 u2net_cloth_seg 再抠一次 → 透明底卡片，格式与直传单品统一
+    # 后台异步 + 60s 硬超时：recut 首次要加载 isnet 模型（~15s），慢但不应阻塞
+    # 主链路。超时/失败按 V-A07 降级：仅返回 flatImage（白底图），cardPng 保持
+    # Seedream 前的真实像素卡片。
+    flat_img = result.get("flatImage")
+    if isinstance(flat_img, str) and flat_img.startswith("data:image/"):
+        import threading
+        recut_box: dict[str, str | None] = {"value": None}
+        recut_error: dict[str, str] = {}
+
+        def _recut_worker() -> None:
+            try:
+                recut_box["value"] = _recut_flat(flat_img, category)
+            except Exception as exc:
+                recut_error["err"] = f"{type(exc).__name__}: {exc}"
+
+        t_recut = perf_counter()
+        # daemon=True：卡死也不阻塞主进程退出
+        worker = threading.Thread(target=_recut_worker, daemon=True)
+        worker.start()
+        worker.join(timeout=60)
+        if worker.is_alive():
+            _trace("Flat recut timed out (>60s), abandoning thread (daemon)")
+        elif recut_error:
+            _trace(f"Flat recut exception: {recut_error['err']}")
+        else:
+            recut = recut_box["value"]
+            _trace(f"Flat recut took {(perf_counter() - t_recut):.1f}s")
+            if recut:
+                result["cardPng"] = recut
+
+    _trace(f"Flat done category={category} duration_ms={(perf_counter() - started) * 1000:.0f}")
+    return JSONResponse(content={"success": True, **result})
+
+
+def _card_png_data_uri(cutout: Image.Image) -> str | None:
+    """RGBA 抠图 → 800×800 透明卡片 data URI（与拆分卡片 make_card 完全同规格）。
+
+    统一画布是「同一品类大小一致」的前提：无论直传原图多大、生成图多宽，都按
+    alpha bbox 长边等比缩至 CARD_SIZE 居中，前端按同尺寸展示即自然对齐。
+    """
+    if cutout.mode != "RGBA":
+        cutout = cutout.convert("RGBA")
+    arr = np.asarray(cutout)
+    card = make_card(
+        np.ascontiguousarray(arr[:, :, :3]),
+        np.ascontiguousarray(arr[:, :, 3]),
+    )
+    return card[0] if card else None
+
+
+def _recut_alpha_ok(cutout: Image.Image, used_model: str) -> str | None:
+    """抠图结果校验 + 标准化卡片；alpha 占比异常（<2% 没抠出来 / >98% 整张当前景）返回 None。"""
+    if cutout.mode != "RGBA":
+        cutout = cutout.convert("RGBA")
+    ratio = float((np.asarray(cutout)[:, :, 3] >= 128).mean())
+    _trace(f"Flat recut {used_model} alpha_ratio={ratio:.3f}")
+    if ratio < 0.02 or ratio > 0.98:
+        return None
+    # 生成图也走 make_card，与拆分卡片、直传单品保持同一 800×800 规格
+    return _card_png_data_uri(cutout)
+
+
+def _recut_flat(flat_data_uri: str, category: str | None) -> str | None:
+    """白底生成图 → 透明底 PNG data URI（入库主图统一格式）。
+
+    主抠 u2net_cloth_seg：与单品直传同模型，保证衣橱里生成图与直传图格式统一；
+    生成图本就是白底平铺服装，正是它的训练分布。u2net 输出 alpha 占比异常或
+    不可用时自动换 isnet-general-use 兜底（同为本地模型，不费 token）。
+    """
+    try:
+        raw = base64.b64decode(flat_data_uri.split(",", 1)[-1])
+        img = Image.open(io.BytesIO(raw)).convert("RGB")
+        img.load()
+        if max(img.size) > SEGMENT_MAX_SIDE:
+            scale = SEGMENT_MAX_SIDE / max(img.size)
+            img = img.resize((round(img.width * scale), round(img.height * scale)), Image.Resampling.LANCZOS)
+
+        # 生成图是白底平铺商品图 → isnet-general-use 主抠（通用显著物体，白底
+        # 商品正是它的训练分布）；u2net_cloth_seg 是给真人穿着照训练的，对白底
+        # 平铺图实测 alpha 占比 0（抠不出来），仅作兜底。
+        try:
+            session, remove_image = _general_remover()
+            cutout = remove_image(img, session=session)
+            recut = _recut_alpha_ok(cutout, ISNET_GENERAL_MODEL)
+            if recut:
+                return recut
+        except Exception as exc:
+            _trace(f"Flat recut isnet failed: {type(exc).__name__} {exc}")
+
+        # 兜底：u2net_cloth_seg（仅服装类；鞋/包/配饰它没有对应语义，回退无意义）
+        if category not in WARDROBE_CATEGORY_TO_CLOTH_CATEGORY:
+            return None
+        cloth_category = WARDROBE_CATEGORY_TO_CLOTH_CATEGORY[category]
+        session, remove_image = _cloth_remover()
+        cutout = remove_image(img, session=session, cloth_category=cloth_category)
+        return _recut_alpha_ok(cutout, U2NET_CLOTH_MODEL)
+    except Exception as exc:
+        _trace(f"Flat recut failed: {type(exc).__name__} {exc}")
+        return None

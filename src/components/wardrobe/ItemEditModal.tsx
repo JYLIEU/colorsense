@@ -5,7 +5,6 @@ import { Loader2 } from "lucide-react";
 import { getAuthToken } from "@/lib/client/api";
 import { colorToSeason } from "@/lib/client/color-season";
 import {
-  ACCESSORY_MATERIALS,
   CLOTHING_MATERIALS_BY_THICKNESS,
   SEASON_TAGS,
   SEASON_TAG_LABELS,
@@ -14,6 +13,7 @@ import {
   WARDROBE_THICKNESS,
   WARDROBE_THICKNESS_LABELS,
   isClothingCategory,
+  nonClothingMaterials,
   thicknessOfMaterial,
   type WardrobeCategory,
   type WardrobeItem,
@@ -32,10 +32,12 @@ interface ItemEditModalProps {
   item: WardrobeItem;
   onClose: () => void;
   onSaved: () => void;
+  /** 心愿条目：PATCH 走 /api/wardrobe/wishlist/{id}（默认实体 /api/wardrobe/{id}）。 */
+  wishlist?: boolean;
 }
 
-/** 编辑单品：名称/品类/主色（改色重算季型）/适穿天气/材质/场合（PATCH /api/wardrobe/{id}）。 */
-export function ItemEditModal({ item, onClose, onSaved }: ItemEditModalProps) {
+/** 编辑单品：名称/品类/主色（改色重算季型）/适穿天气/材质/场合。 */
+export function ItemEditModal({ item, onClose, onSaved, wishlist = false }: ItemEditModalProps) {
   const [name, setName] = useState(item.name);
   const [category, setCategory] = useState<WardrobeCategory>(item.category);
   const [colorHex, setColorHex] = useState(item.colorHex);
@@ -107,7 +109,7 @@ export function ItemEditModal({ item, onClose, onSaved }: ItemEditModalProps) {
     setSaving(true);
     try {
       const token = await getAuthToken();
-      const response = await fetch(`/api/wardrobe/${item.id}`, {
+      const response = await fetch(`/api/wardrobe/${wishlist ? `wishlist/${item.id}` : item.id}`, {
         method: "PATCH",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -263,7 +265,7 @@ export function ItemEditModal({ item, onClose, onSaved }: ItemEditModalProps) {
                 disabled={saving}
               >
                 <option value="">选填（不映射薄厚）</option>
-                {ACCESSORY_MATERIALS.map((value) => (
+                {nonClothingMaterials(category).map((value) => (
                   <option key={value} value={value}>
                     {value}
                   </option>
