@@ -1,0 +1,142 @@
+{
+  "steps": [
+    {
+      "i": 1,
+      "title": "欢迎来到创作工作台",
+      "counter": "1 / 8",
+      "hole": null,
+      "tooltipVisible": true,
+      "tooltipRect": {
+        "top": 338,
+        "left": 510,
+        "width": 420,
+        "height": 224
+      }
+    },
+    {
+      "i": 2,
+      "title": "选择创作模式",
+      "counter": "2 / 8",
+      "hole": {
+        "top": 202,
+        "left": 129,
+        "width": 1182,
+        "height": 54
+      },
+      "tooltipVisible": true,
+      "tooltipRect": {
+        "top": 262,
+        "left": 510,
+        "width": 420,
+        "height": 246
+      }
+    },
+    {
+      "i": 3,
+      "title": "挑选创作素材",
+      "counter": "3 / 8",
+      "hole": {
+        "top": 314,
+        "left": 129,
+        "width": 644,
+        "height": 54
+      },
+      "tooltipVisible": true,
+      "tooltipRect": {
+        "top": 374,
+        "left": 241,
+        "width": 420,
+        "height": 224
+      }
+    },
+    {
+      "i": 4,
+      "title": "一键生成平台文案",
+      "counter": "4 / 8",
+      "hole": {
+        "top": 427,
+        "left": 1201,
+        "width": 110,
+        "height": 46
+      },
+      "tooltipVisible": true,
+      "tooltipRect": {
+        "top": 479,
+        "left": 996,
+        "width": 420,
+        "height": 246
+      }
+    },
+    {
+      "i": 5,
+      "title": "发布到美学社区",
+      "counter": "5 / 8",
+      "hole": {
+        "top": 511,
+        "left": 129,
+        "width": 148,
+        "height": 50
+      },
+      "tooltipVisible": true,
+      "tooltipRect": {
+        "top": 567,
+        "left": 24,
+        "width": 420,
+        "height": 224
+      }
+    },
+    {
+      "i": 6,
+      "title": "一键分发到外部平台",
+      "counter": "6 / 8",
+      "hole": {
+        "top": 122,
+        "left": 827,
+        "width": 128,
+        "height": 54
+      },
+      "tooltipVisible": true,
+      "tooltipRect": {
+        "top": 182,
+        "left": 681,
+        "width": 420,
+        "height": 246
+      }
+    },
+    {
+      "i": 7,
+      "title": "随时保存草稿",
+      "counter": "7 / 8",
+      "hole": {
+        "top": 123,
+        "left": 947,
+        "width": 126,
+        "height": 52
+      },
+      "tooltipVisible": true,
+      "tooltipRect": {
+        "top": 181,
+        "left": 800,
+        "width": 420,
+        "height": 224
+      }
+    },
+    {
+      "i": 8,
+      "title": "准备好开始了",
+      "counter": "8 / 8",
+      "hole": null,
+      "tooltipVisible": true,
+      "tooltipRect": {
+        "top": 338,
+        "left": 510,
+        "width": 420,
+        "height": 224
+      }
+    }
+  ],
+  "autoAppears": true,
+  "persistsAfterReload": false,
+  "manual": true,
+  "consoleErrors": []
+}

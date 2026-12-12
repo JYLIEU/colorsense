@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#deebfd"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<g id="layer-shapes" data-name="Shapes">
+<rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+<ellipse cx="105" cy="75" rx="330" ry="255" fill="#81bfe9" fill-opacity="0.30" filter="url(#soft)"/>
+<ellipse cx="1380" cy="85" rx="320" ry="225" fill="#578af4" fill-opacity="0.18" filter="url(#soft)"/>
+<ellipse cx="1036" cy="880" rx="280" ry="260" fill="#81bfe9" fill-opacity="0.24" filter="url(#soft)"/>
+<rect x="0.0" y="0.0" width="1440.0" height="72.0" rx="0" fill="#ffffff"/>
+<rect x="40.0" y="18.0" width="36.0" height="36.0" rx="12" fill="#181698"/>
+<rect x="641.0" y="58.0" width="60.0" height="4.0" rx="2" fill="#181698"/>
+<rect x="1140.0" y="20.0" width="260.0" height="32.0" rx="16" fill="#f5f9ff" stroke="#cbdcf0" stroke-width="1"/>
+<ellipse cx="1378.0" cy="36.0" rx="16.0" ry="16.0" fill="#578af4"/>
+<rect x="100.0" y="110.0" width="670.0" height="700.0" rx="28" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="136.0" y="146.0" width="180.0" height="34.0" rx="16" fill="#fff3e2"/>
+<rect x="600.0" y="282.0" width="126.0" height="10.0" rx="5" fill="#e8f0fc"/>
+<rect x="600.0" y="282.0" width="115.9" height="10.0" rx="5" fill="#578af4"/>
+<rect x="136.0" y="346.0" width="84.0" height="88.0" rx="14" fill="#7A3B1E"/>
+<rect x="236.0" y="346.0" width="84.0" height="88.0" rx="14" fill="#B5642C"/>
+<rect x="336.0" y="346.0" width="84.0" height="88.0" rx="14" fill="#C99A4A"/>
+<rect x="436.0" y="346.0" width="84.0" height="88.0" rx="14" fill="#6B6B3A"/>
+<rect x="536.0" y="346.0" width="84.0" height="88.0" rx="14" fill="#2F4B3F"/>
+<rect x="636.0" y="346.0" width="84.0" height="88.0" rx="14" fill="#8A2E3B"/>
+<rect x="136.0" y="520.0" width="54.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="200.0" y="520.0" width="54.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="264.0" y="520.0" width="54.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="328.0" y="520.0" width="67.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="405.0" y="520.0" width="67.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="136.0" y="604.0" width="67.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="213.0" y="604.0" width="80.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="303.0" y="604.0" width="54.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="136.0" y="660.0" width="598.0" height="110.0" rx="18" fill="#f4f9ff"/>
+<rect x="800.0" y="110.0" width="540.0" height="330.0" rx="24" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="920.0" y="185.0" width="370.0" height="12.0" rx="6" fill="#e8f0fc"/>
+<rect x="920.0" y="185.0" width="103.6" height="12.0" rx="6" fill="#578af4"/>
+<rect x="920.0" y="243.0" width="370.0" height="12.0" rx="6" fill="#e8f0fc"/>
+<rect x="920.0" y="243.0" width="59.2" height="12.0" rx="6" fill="#578af4"/>
+<rect x="920.0" y="301.0" width="370.0" height="12.0" rx="6" fill="#e8f0fc"/>
+<rect x="920.0" y="301.0" width="340.4" height="12.0" rx="6" fill="#181698"/>
+<rect x="920.0" y="359.0" width="370.0" height="12.0" rx="6" fill="#e8f0fc"/>
+<rect x="920.0" y="359.0" width="125.8" height="12.0" rx="6" fill="#578af4"/>
+<rect x="800.0" y="468.0" width="540.0" height="342.0" rx="24" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="830.0" y="540.0" width="480.0" height="58.0" rx="14" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="830.0" y="616.0" width="480.0" height="58.0" rx="14" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="830.0" y="692.0" width="480.0" height="58.0" rx="14" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="830.0" y="748.0" width="210.0" height="38.0" rx="14" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="1060.0" y="748.0" width="250.0" height="38.0" rx="14" fill="#181698"/>
+</g>
+<g id="layer-lines" data-name="Lines">
+<polyline points="0.0,72.0 1440.0,72.0" fill="none" stroke="#cbdcf0" stroke-width="1"/>
+</g>
+<g id="layer-text" data-name="Text">
+<text x="50.0" y="47.0" font-family="Microsoft YaHei" font-size="22" font-weight="bold" fill="#ffffff">C</text>
+<text x="88.0" y="43.0" font-family="Microsoft YaHei" font-size="19" font-weight="bold" fill="#181698">ColorSense</text>
+<text x="250.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">美学社区</text>
+<text x="344.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">创作工作台</text>
+<text x="453.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">开始诊断</text>
+<text x="547.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">我的衣橱</text>
+<text x="641.0" y="43.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">历史记录</text>
+<text x="1154.0" y="41.0" font-family="Microsoft YaHei" font-size="13" fill="#96a4ba">搜索穿搭关键词 / 作者</text>
+<text x="1371.0" y="41.1" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#ffffff">林</text>
+<text x="1352.0" y="64.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98"></text>
+<text x="152.0" y="168.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#b07424">诊断完成</text>
+<text x="136.0" y="247.0" font-family="Microsoft YaHei" font-size="44" font-weight="bold" fill="#181698">深秋型</text>
+<text x="136.0" y="278.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">Deep Autumn · 温暖 · 深沉 · 低明度</text>
+<text x="600.0" y="227.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">置信度</text>
+<text x="600.0" y="268.0" font-family="Microsoft YaHei" font-size="30" font-weight="bold" fill="#578af4">92%</text>
+<text x="136.0" y="328.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#262e46">你的专属色板</text>
+<text x="136.0" y="453.0" font-family="Microsoft YaHei" font-size="10" fill="#96a4ba">#7A3B1E</text>
+<text x="236.0" y="453.0" font-family="Microsoft YaHei" font-size="10" fill="#96a4ba">#B5642C</text>
+<text x="336.0" y="453.0" font-family="Microsoft YaHei" font-size="10" fill="#96a4ba">#C99A4A</text>
+<text x="436.0" y="453.0" font-family="Microsoft YaHei" font-size="10" fill="#96a4ba">#6B6B3A</text>
+<text x="536.0" y="453.0" font-family="Microsoft YaHei" font-size="10" fill="#96a4ba">#2F4B3F</text>
+<text x="636.0" y="453.0" font-family="Microsoft YaHei" font-size="10" fill="#96a4ba">#8A2E3B</text>
+<text x="136.0" y="502.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#262e46">风格关键词</text>
+<text x="150.0" y="539.5" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">复古</text>
+<text x="214.0" y="539.5" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">质感</text>
+<text x="278.0" y="539.5" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">暖调</text>
+<text x="342.0" y="539.5" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">低饱和</text>
+<text x="419.0" y="539.5" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">松弛感</text>
+<text x="136.0" y="586.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#262e46">应避免</text>
+<text x="150.0" y="623.5" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">荧光粉</text>
+<text x="227.0" y="623.5" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">冷调亮蓝</text>
+<text x="317.0" y="623.5" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">纯白</text>
+<text x="156.0" y="690.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#578af4">AI 建议</text>
+<text x="156.0" y="716.0" font-family="Microsoft YaHei" font-size="13" fill="#46546e">优先选择焦糖、砖红、橄榄绿等中等明度暖色；大面积深色更显质感，避免高饱和冷色。</text>
+<text x="830.0" y="153.0" font-family="Microsoft YaHei" font-size="16" font-weight="bold" fill="#181698">分项得分</text>
+<text x="830.0" y="196.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">春季型</text>
+<text x="1298.0" y="195.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">28</text>
+<text x="830.0" y="254.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">夏季型</text>
+<text x="1298.0" y="253.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">16</text>
+<text x="830.0" y="312.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">秋季型</text>
+<text x="1298.0" y="311.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">92</text>
+<text x="830.0" y="370.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">冬季型</text>
+<text x="1298.0" y="369.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">34</text>
+<text x="830.0" y="511.0" font-family="Microsoft YaHei" font-size="16" font-weight="bold" fill="#181698">接下来你可以</text>
+<text x="848.0" y="563.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#181698">保存到我的衣橱</text>
+<text x="848.0" y="585.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">把本次推荐色同步为衣橱标签</text>
+<text x="1278.0" y="580.0" font-family="Microsoft YaHei" font-size="22" font-weight="bold" fill="#578af4">›</text>
+<text x="848.0" y="639.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#181698">生成穿搭灵感</text>
+<text x="848.0" y="661.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">按场景生成 3 套搭配方案</text>
+<text x="1278.0" y="656.0" font-family="Microsoft YaHei" font-size="22" font-weight="bold" fill="#578af4">›</text>
+<text x="848.0" y="715.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#181698">查看历史记录</text>
+<text x="848.0" y="737.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">对比历次诊断的季型变化</text>
+<text x="1278.0" y="732.0" font-family="Microsoft YaHei" font-size="22" font-weight="bold" fill="#578af4">›</text>
+<text x="905.0" y="773.5" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">再次诊断</text>
+<text x="1155.0" y="773.5" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#ffffff">生成穿搭</text>
+<text x="100.0" y="867.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#96a4ba">P06  诊断结果</text>
+<text x="1240.0" y="865.0" font-family="Microsoft YaHei" font-size="12" fill="#aab6c8">ColorSense 原型稿 v1.0</text>
+</g>
+</svg>

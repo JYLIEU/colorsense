@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#deebfd"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<g id="layer-shapes" data-name="Shapes">
+<rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+<ellipse cx="105" cy="75" rx="330" ry="255" fill="#81bfe9" fill-opacity="0.30" filter="url(#soft)"/>
+<ellipse cx="1380" cy="85" rx="320" ry="225" fill="#578af4" fill-opacity="0.18" filter="url(#soft)"/>
+<ellipse cx="1036" cy="880" rx="280" ry="260" fill="#81bfe9" fill-opacity="0.24" filter="url(#soft)"/>
+<rect x="0.0" y="0.0" width="1440.0" height="72.0" rx="0" fill="#ffffff"/>
+<rect x="40.0" y="18.0" width="36.0" height="36.0" rx="12" fill="#181698"/>
+<rect x="250.0" y="58.0" width="60.0" height="4.0" rx="2" fill="#181698"/>
+<rect x="1140.0" y="20.0" width="260.0" height="32.0" rx="16" fill="#f5f9ff" stroke="#cbdcf0" stroke-width="1"/>
+<ellipse cx="1378.0" cy="36.0" rx="16.0" ry="16.0" fill="#578af4"/>
+<rect x="100.0" y="140.0" width="1240.0" height="44.0" rx="14" fill="#ebf6ee"/>
+<rect x="100.0" y="204.0" width="590.0" height="602.0" rx="24" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="128.0" y="262.0" width="162.0" height="190.0" rx="14" fill="#7A3B1E"/>
+<rect x="128.0" y="262.0" width="162.0" height="190.0" rx="14" fill="none" stroke="#ffffff" stroke-width="2"/>
+<rect x="306.0" y="262.0" width="162.0" height="190.0" rx="14" fill="#C99A4A"/>
+<rect x="306.0" y="262.0" width="162.0" height="190.0" rx="14" fill="none" stroke="#ffffff" stroke-width="2"/>
+<rect x="484.0" y="262.0" width="162.0" height="190.0" rx="14" fill="#6B6B3A"/>
+<rect x="484.0" y="262.0" width="162.0" height="190.0" rx="14" fill="none" stroke="#ffffff" stroke-width="2"/>
+<rect x="128.0" y="472.0" width="178.0" height="190.0" rx="14" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="180.0" y="680.0" width="56.0" height="24.0" rx="8" fill="#181698"/>
+<rect x="710.0" y="204.0" width="630.0" height="602.0" rx="24" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="738.0" y="254.0" width="574.0" height="48.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="738.0" y="346.0" width="574.0" height="174.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="738.0" y="564.0" width="90.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="836.0" y="564.0" width="79.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="923.0" y="564.0" width="68.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="999.0" y="564.0" width="86.0" height="30.0" rx="15" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="738.0" y="640.0" width="176.0" height="46.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="934.0" y="640.0" width="176.0" height="46.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1130.0" y="640.0" width="176.0" height="46.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="738.0" y="706.0" width="24.0" height="24.0" rx="5" fill="#181698"/>
+<rect x="738.0" y="744.0" width="24.0" height="24.0" rx="5" fill="#181698"/>
+<rect x="1120.0" y="744.0" width="192.0" height="44.0" rx="14" fill="#181698"/>
+</g>
+<g id="layer-lines" data-name="Lines">
+<polyline points="0.0,72.0 1440.0,72.0" fill="none" stroke="#cbdcf0" stroke-width="1"/>
+<polyline points="745.6,718.0 749.0,721.6" fill="none" stroke="#ffffff" stroke-width="2"/>
+<polyline points="749.0,721.6 754.8,714.4" fill="none" stroke="#ffffff" stroke-width="2"/>
+<polyline points="745.6,756.0 749.0,759.6" fill="none" stroke="#ffffff" stroke-width="2"/>
+<polyline points="749.0,759.6 754.8,752.4" fill="none" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g id="layer-text" data-name="Text">
+<text x="50.0" y="47.0" font-family="Microsoft YaHei" font-size="22" font-weight="bold" fill="#ffffff">C</text>
+<text x="88.0" y="43.0" font-family="Microsoft YaHei" font-size="19" font-weight="bold" fill="#181698">ColorSense</text>
+<text x="250.0" y="43.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">美学社区</text>
+<text x="344.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">创作工作台</text>
+<text x="453.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">开始诊断</text>
+<text x="547.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">我的衣橱</text>
+<text x="641.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">历史记录</text>
+<text x="1154.0" y="41.0" font-family="Microsoft YaHei" font-size="13" fill="#96a4ba">搜索穿搭关键词 / 作者</text>
+<text x="1371.0" y="41.1" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#ffffff">林</text>
+<text x="1352.0" y="64.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98"></text>
+<text x="100.0" y="125.0" font-family="Microsoft YaHei" font-size="27" font-weight="bold" fill="#181698">发布作品</text>
+<text x="120.0" y="166.0" font-family="Microsoft YaHei" font-size="13" fill="#267a56">已从创作工作台带入 3 张图片、标题与 3 个话题，可直接补充后提交审核。</text>
+<text x="128.0" y="243.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#262e46">作品图片（3 / 9）</text>
+<text x="202.0" y="566.0" font-family="Microsoft YaHei" font-size="30" fill="#578af4">＋</text>
+<text x="189.0" y="620.0" font-family="Microsoft YaHei" font-size="14" fill="#578af4">上传图片</text>
+<text x="128.0" y="699.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#6e7c98">封面</text>
+<text x="192.0" y="696.0" font-family="Microsoft YaHei" font-size="10" fill="#ffffff">第 1 张</text>
+<text x="128.0" y="740.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">图片要求：JPG / PNG / WebP，单张 ≤ 8 MB，最多 9 张。</text>
+<text x="738.0" y="242.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#262e46">标题</text>
+<text x="754.0" y="280.0" font-family="Microsoft YaHei" font-size="13" fill="#262e46">深秋型通勤穿搭｜焦糖色系的松弛感</text>
+<text x="1150.0" y="280.0" font-family="Microsoft YaHei" font-size="11" fill="#aab6c8">18 / 40</text>
+<text x="738.0" y="334.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#262e46">正文</text>
+<text x="754.0" y="374.0" font-family="Microsoft YaHei" font-size="13" fill="#46546e">今天用焦糖风衣搭配米色针织，配一条军绿工装裤，整体明度低、饱和度低，很适合深秋型</text>
+<text x="754.0" y="396.0" font-family="Microsoft YaHei" font-size="13" fill="#46546e">。</text>
+<text x="738.0" y="552.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#262e46">话题标签</text>
+<text x="752.0" y="582.5" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">#深秋型穿搭</text>
+<text x="850.0" y="582.5" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">#通勤配色</text>
+<text x="937.0" y="582.5" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">#焦糖色</text>
+<text x="1013.0" y="582.5" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">＋ 添加话题</text>
+<text x="738.0" y="628.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#262e46">分类信息</text>
+<text x="750.0" y="667.0" font-family="Microsoft YaHei" font-size="12" fill="#181698">季型：秋季型</text>
+<text x="946.0" y="667.0" font-family="Microsoft YaHei" font-size="12" fill="#181698">场景：通勤</text>
+<text x="1142.0" y="667.0" font-family="Microsoft YaHei" font-size="12" fill="#181698">风格：松弛感</text>
+<text x="772.0" y="721.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">含 AI 生成内容，已添加 AI 标识</text>
+<text x="772.0" y="759.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">我确认拥有图片与内容授权，并同意社区规范</text>
+<text x="1190.0" y="771.5" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#ffffff">提交审核</text>
+<text x="100.0" y="867.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#96a4ba">P12  图文发布页</text>
+<text x="1240.0" y="865.0" font-family="Microsoft YaHei" font-size="12" fill="#aab6c8">ColorSense 原型稿 v1.0</text>
+</g>
+</svg>

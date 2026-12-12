@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#deebfd"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<g id="layer-shapes" data-name="Shapes">
+<rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+<ellipse cx="105" cy="75" rx="330" ry="255" fill="#81bfe9" fill-opacity="0.30" filter="url(#soft)"/>
+<ellipse cx="1380" cy="85" rx="320" ry="225" fill="#578af4" fill-opacity="0.18" filter="url(#soft)"/>
+<ellipse cx="1036" cy="880" rx="280" ry="260" fill="#81bfe9" fill-opacity="0.24" filter="url(#soft)"/>
+<rect x="0.0" y="0.0" width="1440.0" height="72.0" rx="0" fill="#ffffff"/>
+<rect x="40.0" y="18.0" width="36.0" height="36.0" rx="12" fill="#181698"/>
+<rect x="250.0" y="58.0" width="60.0" height="4.0" rx="2" fill="#181698"/>
+<rect x="1140.0" y="20.0" width="260.0" height="32.0" rx="16" fill="#f5f9ff" stroke="#cbdcf0" stroke-width="1"/>
+<ellipse cx="1378.0" cy="36.0" rx="16.0" ry="16.0" fill="#578af4"/>
+<rect x="100.0" y="132.0" width="660.0" height="558.0" rx="22" fill="#7A3B1E"/>
+<rect x="100.0" y="706.0" width="72.0" height="72.0" rx="10" fill="#dbe9f9"/>
+<ellipse cx="138.0" cy="742.0" rx="14.0" ry="14.0" fill="#ffffff"/>
+<rect x="180.0" y="706.0" width="72.0" height="72.0" rx="10" fill="#dbe9f9"/>
+<ellipse cx="218.0" cy="742.0" rx="14.0" ry="14.0" fill="#ffffff"/>
+<rect x="260.0" y="706.0" width="72.0" height="72.0" rx="10" fill="#dbe9f9"/>
+<ellipse cx="298.0" cy="742.0" rx="14.0" ry="14.0" fill="#ffffff"/>
+<rect x="340.0" y="706.0" width="72.0" height="72.0" rx="10" fill="#dbe9f9"/>
+<ellipse cx="378.0" cy="742.0" rx="14.0" ry="14.0" fill="#ffffff"/>
+<rect x="790.0" y="132.0" width="550.0" height="668.0" rx="24" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<ellipse cx="834.0" cy="250.0" rx="20.0" ry="20.0" fill="#578af4"/>
+<rect x="1210.0" y="232.0" width="102.0" height="38.0" rx="10" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="818.0" y="300.0" width="90.0" height="28.0" rx="14" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="916.0" y="300.0" width="79.0" height="28.0" rx="14" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="1003.0" y="300.0" width="68.0" height="28.0" rx="14" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="818.0" y="348.0" width="494.0" height="122.0" rx="14" fill="#f7faff"/>
+<rect x="818.0" y="514.0" width="148.0" height="76.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="828.0" y="524.0" width="50.0" height="54.0" rx="8" fill="#B5642C"/>
+<rect x="982.0" y="514.0" width="148.0" height="76.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="992.0" y="524.0" width="50.0" height="54.0" rx="8" fill="#C99A4A"/>
+<rect x="1146.0" y="514.0" width="148.0" height="76.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1156.0" y="524.0" width="50.0" height="54.0" rx="8" fill="#6B6B3A"/>
+<rect x="818.0" y="672.0" width="332.0" height="42.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1162.0" y="672.0" width="150.0" height="42.0" rx="12" fill="#181698"/>
+<ellipse cx="830.0" cy="776.0" rx="13.0" ry="13.0" fill="#81bfe9"/>
+<ellipse cx="830.0" cy="776.0" rx="13.0" ry="13.0" fill="#81bfe9"/>
+</g>
+<g id="layer-lines" data-name="Lines">
+<polyline points="0.0,72.0 1440.0,72.0" fill="none" stroke="#cbdcf0" stroke-width="1"/>
+<polyline points="118.0,736.0 125.9,682.0 139.6,720.0 151.8,694.0 154.0,738.0" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="198.0,736.0 205.9,682.0 219.6,720.0 231.8,694.0 234.0,738.0" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="278.0,736.0 285.9,682.0 299.6,720.0 311.8,694.0 314.0,738.0" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="358.0,736.0 365.9,682.0 379.6,720.0 391.8,694.0 394.0,738.0" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="818.0,612.0 1312.0,612.0" fill="none" stroke="#ecf2fb" stroke-width="1"/>
+</g>
+<g id="layer-text" data-name="Text">
+<text x="50.0" y="47.0" font-family="Microsoft YaHei" font-size="22" font-weight="bold" fill="#ffffff">C</text>
+<text x="88.0" y="43.0" font-family="Microsoft YaHei" font-size="19" font-weight="bold" fill="#181698">ColorSense</text>
+<text x="250.0" y="43.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">美学社区</text>
+<text x="344.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">创作工作台</text>
+<text x="453.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">开始诊断</text>
+<text x="547.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">我的衣橱</text>
+<text x="641.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">历史记录</text>
+<text x="1154.0" y="41.0" font-family="Microsoft YaHei" font-size="13" fill="#96a4ba">搜索穿搭关键词 / 作者</text>
+<text x="1371.0" y="41.1" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#ffffff">林</text>
+<text x="1352.0" y="64.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98"></text>
+<text x="100.0" y="111.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#181698">‹ 返回社区</text>
+<text x="335.0" y="418.0" font-family="Microsoft YaHei" font-size="16" fill="#ffffff">帖子主图（1080 × 1350）</text>
+<text x="136.0" y="755.5" font-family="Microsoft YaHei" font-size="15" fill="#788eac"></text>
+<text x="216.0" y="755.5" font-family="Microsoft YaHei" font-size="15" fill="#788eac"></text>
+<text x="296.0" y="755.5" font-family="Microsoft YaHei" font-size="15" fill="#788eac"></text>
+<text x="376.0" y="755.5" font-family="Microsoft YaHei" font-size="15" fill="#788eac"></text>
+<text x="818.0" y="180.0" font-family="Microsoft YaHei" font-size="22" font-weight="bold" fill="#181698">深秋通勤｜焦糖风衣的一周</text>
+<text x="825.0" y="257.6" font-family="Microsoft YaHei" font-size="18" font-weight="bold" fill="#ffffff">林</text>
+<text x="866.0" y="245.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#262e46">林小满</text>
+<text x="866.0" y="269.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">深秋型 · 关注  ·  2 小时前</text>
+<text x="1241.0" y="256.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#181698">＋ 关注</text>
+<text x="832.0" y="317.5" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">#深秋型穿搭</text>
+<text x="930.0" y="317.5" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">#通勤配色</text>
+<text x="1017.0" y="317.5" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">#焦糖色</text>
+<text x="834.0" y="376.0" font-family="Microsoft YaHei" font-size="13" fill="#46546e">今天用焦糖风衣搭配米色针织，配一条军绿工装裤，整体明度低、饱和度低，很</text>
+<text x="834.0" y="398.0" font-family="Microsoft YaHei" font-size="13" fill="#46546e">适合深秋型。</text>
+<text x="818.0" y="500.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#262e46">搭配单品</text>
+<text x="888.0" y="548.0" font-family="Microsoft YaHei" font-size="11" font-weight="bold" fill="#262e46">焦糖风衣</text>
+<text x="1052.0" y="548.0" font-family="Microsoft YaHei" font-size="11" font-weight="bold" fill="#262e46">米色针织</text>
+<text x="1216.0" y="548.0" font-family="Microsoft YaHei" font-size="11" font-weight="bold" fill="#262e46">军绿工装裤</text>
+<text x="818.0" y="641.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">点赞 128</text>
+<text x="938.0" y="641.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">收藏 46</text>
+<text x="1058.0" y="641.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">评论 12</text>
+<text x="1178.0" y="641.0" font-family="Microsoft YaHei" font-size="12" fill="#181698">复刻</text>
+<text x="834.0" y="697.0" font-family="Microsoft YaHei" font-size="12" fill="#9eacc2">说点什么…</text>
+<text x="1213.0" y="698.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#ffffff">发送评论</text>
+<text x="818.0" y="753.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#262e46">评论  12</text>
+<text x="824.5" y="779.9" font-family="Microsoft YaHei" font-size="11" font-weight="bold" fill="#ffffff">阿</text>
+<text x="824.5" y="779.9" font-family="Microsoft YaHei" font-size="11" font-weight="bold" fill="#ffffff">M</text>
+<text x="850.0" y="775.0" font-family="Microsoft YaHei" font-size="12" fill="#5a6882">阿柚：这套配色我也有，确实显白</text>
+<text x="850.0" y="803.0" font-family="Microsoft YaHei" font-size="12" fill="#5a6882">Momo：请问风衣是哪个版型？</text>
+<text x="100.0" y="867.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#96a4ba">P11  帖子详情</text>
+<text x="1240.0" y="865.0" font-family="Microsoft YaHei" font-size="12" fill="#aab6c8">ColorSense 原型稿 v1.0</text>
+</g>
+</svg>

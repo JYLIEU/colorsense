@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>首页 · ColorSense</title><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#f4f8fe;color:#262e46;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:14px}
+.page{width:1440px;height:900px;position:relative;overflow:hidden;background:radial-gradient(circle at 8% 6%,rgba(173,220,230,.55),transparent 34rem),radial-gradient(circle at 92% 4%,rgba(129,191,233,.42),transparent 32rem),radial-gradient(circle at 70% 70%,rgba(87,138,244,.10),transparent 36rem),linear-gradient(180deg,#f8fbff 0%,#f4f8fe 46%,#eef6ff 100%)}
+.nav{position:absolute;top:0;left:0;width:100%;height:62px;display:flex;align-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(129,191,233,.2);z-index:9}
+.nav-in{width:1200px;margin:0 auto;display:flex;align-items:center}
+.brand{font-size:19px;font-weight:800;color:#181698;letter-spacing:.2px}
+.menu{margin-left:auto;display:flex;align-items:center;gap:25px}
+.menu a{font-size:13px;color:#667694;text-decoration:none}
+.menu a.on{color:#181698;font-weight:700}
+.chip{margin-left:22px;display:flex;align-items:center;gap:7px;border-radius:20px;background:#fff;border:1px solid rgba(129,191,233,.45);padding:6px 13px;font-size:12px;font-weight:600;color:#181698}
+.avatar{width:19px;height:19px;border-radius:50%;background:#e8eeff;color:#181698;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.main{position:absolute;left:120px;top:92px;width:1200px}
+.foot{position:absolute;left:0;bottom:14px;width:100%;text-align:center;color:#8f9bb2;font-size:11px;line-height:1.7}
+.glass{background:rgba(255,255,255,.72);border:1px solid rgba(129,191,233,.28);border-radius:24px;box-shadow:0 24px 60px -24px rgba(24,22,152,.12);backdrop-filter:blur(18px)}
+.h1{font-size:30px;font-weight:800;color:#181698;margin:0 0 8px}
+.h2{font-size:19px;font-weight:800;color:#181698;margin:0 0 8px}
+.h3{font-size:15px;font-weight:700;color:#181698;margin:0 0 8px}
+.sub{font-size:13px;color:#667694;line-height:1.8;margin:0}
+.muted{font-size:12px;color:#8f9bb2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 20px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;border:none;cursor:pointer}
+.primary{background:#181698;color:#fff}
+.blue{background:#578af4;color:#fff;box-shadow:0 16px 34px rgba(87,138,244,.28)}
+.ghost{background:rgba(255,255,255,.66);color:#181698;border:1px solid rgba(129,191,233,.4)}
+.soft{background:rgba(255,255,255,.5);color:#667694;border:1px solid rgba(129,191,233,.22)}
+.row{display:flex}.gap8{gap:8px}.gap12{gap:12px}.gap16{gap:16px}.gap20{gap:20px}.col{flex-direction:column}
+.tag{display:inline-flex;align-items:center;border-radius:9px;background:rgba(232,238,255,.92);color:#4b57c9;padding:4px 10px;font-size:11px;font-weight:600}
+.tag.on{background:#181698;color:#fff}
+.tag.amber{background:#fff6e6;color:#a06a12}
+.tag.green{background:#e9f8ef;color:#2c7a4b}
+.inp{background:rgba(255,255,255,.82);border:1px solid rgba(129,191,233,.34);border-radius:12px;padding:10px 13px;font-size:13px;color:#8f9bb2;display:flex;align-items:center}
+.lab{font-size:12px;font-weight:700;color:#181698;margin:12px 0 6px}
+.div{height:1px;background:rgba(129,191,233,.25);margin:16px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(129,191,233,.3);padding:5px 12px;font-size:12px;font-weight:700;color:#181698}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.swatch{border-radius:12px}
+.table{width:100%;border-collapse:collapse;font-size:12px}
+.table th{text-align:left;color:#8f9bb2;font-weight:600;padding:10px 12px;border-bottom:1px solid rgba(129,191,233,.28)}
+.table td{padding:12px;border-bottom:1px solid rgba(129,191,233,.16);color:#3c4763}
+.stat{font-size:26px;font-weight:800;color:#181698;margin:6px 0 2px}
+.empty{border-radius:18px;border:1px dashed rgba(129,191,233,.5);background:rgba(255,255,255,.5);padding:34px;text-align:center;color:#8f9bb2;font-size:12px}
+.side{width:238px;flex:0 0 238px}
+.side-item{display:flex;align-items:center;gap:9px;border-radius:11px;padding:9px 12px;font-size:13px;color:#3c4763;margin-bottom:3px}
+.side-item.on{background:#181698;color:#fff;font-weight:700}
+.side-cap{font-size:11px;color:#8f9bb2;font-weight:700;margin:14px 0 6px 12px}
+</style></head><body><div class="page"><div class="nav"><div class="nav-in"><a class="brand" href="P01-首页.html" style="text-decoration:none">ColorSense</a><div class="menu"><a href="P01-首页.html" class="on">返回首页</a><a href="P12-美学社区.html" class="">美学社区</a><a href="P10-创作工作台.html" class="">创作工作台</a><a href="P03-诊断上传.html" class="">开始诊断</a><a href="P07-数字衣橱.html" class="">我的衣橱</a><a href="P09-搭配创作.html" class="">搭配创作</a><a href="P06-历史记录.html" class="">历史记录</a><a href="P15-个人中心.html" class="">个人中心</a></div><a class="btn primary" style="margin-left:20px;height:34px;padding:0 18px" href="P02-登录注册.html">登录/注册</a></div></div><div class="main">
+  <div class="glass" style="padding:40px 44px;display:flex;gap:36px;border-radius:22px">
+    <div style="width:600px">
+      <span class="badge">✦ AI 四季色彩诊断</span>
+      <h1 style="font-size:46px;line-height:1.18;font-weight:800;color:#181698;margin:22px 0 0">上传照片，发现属于<br>你的色彩</h1>
+      <p class="sub" style="margin-top:16px;font-size:15px;max-width:470px">基于前沿美学洞察，为你定制专属的个人色彩档案与搭配灵感。</p>
+      <div class="row gap12" style="margin-top:26px">
+        <a class="btn blue" style="height:46px;padding:0 26px" href="P03-诊断上传.html">立即诊断 →</a>
+        <a class="btn ghost" style="height:46px;padding:0 22px;color:#667694" href="P08-穿搭灵感.html">穿搭灵感 →</a>
+        <a class="btn ghost" style="height:46px;padding:0 22px;color:#667694" href="P06-历史记录.html">查看历史 →</a>
+      </div>
+    </div>
+    <div class="glass" style="flex:1;padding:22px;border-radius:18px;background:rgba(255,255,255,.62)">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="tag">夏型倾向</span><span class="muted">四季轮播</span>
+      </div>
+      <div class="row gap8" style="align-items:center;margin-top:10px"><span style="font-size:22px">🫧</span><span style="font-size:24px;font-weight:800;color:#181698">Summer Mist</span></div>
+      <div style="margin-top:14px"><div class="row gap8"><div class="swatch" style="width:78px;height:56px;background:#A9C7E8"></div><div class="swatch" style="width:78px;height:56px;background:#C9B4DF"></div><div class="swatch" style="width:78px;height:56px;background:#DDBFD1"></div><div class="swatch" style="width:78px;height:56px;background:#F4F8FE"></div></div></div>
+      <div class="glass" style="margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.6)">
+        <div class="row" style="justify-content:space-between;align-items:center"><span class="muted">特点</span><span class="tag">柔雾 / 清雅</span></div>
+        <div style="font-size:20px;font-weight:800;color:#181698;margin-top:6px">柔雾、冷调、低对比</div>
+        <div class="row gap8" style="margin-top:10px"><span class="tag">柔雾</span><span class="tag">冷调</span><span class="tag">优雅</span></div>
+      </div>
+      <div class="row gap8" style="margin-top:14px">
+        <span class="inp" style="flex:1;justify-content:center;font-size:11px">照片色彩提取</span>
+        <span class="inp" style="flex:1;justify-content:center;font-size:11px">四季倾向映射</span>
+        <span class="inp" style="flex:1;justify-content:center;font-size:11px">搭配灵感生成</span>
+      </div>
+    </div>
+  </div>
+  <div class="glass" style="margin-top:22px;padding:26px 30px;border-radius:22px">
+    <div style="font-size:12px;font-weight:700;color:#578af4">四季型预览</div>
+    <div class="h2" style="font-size:23px;margin-top:6px">用四种色彩气质理解你的方向</div>
+    <p class="sub">每一种季型都不是标签，而是一组更适合你的明度、冷暖与对比关系。</p>
+    <div class="grid4" style="margin-top:18px">
+      <div class="glass" style="padding:16px;border-radius:16px;background:rgba(255,255,255,.6)">
+        <div class="row" style="justify-content:space-between"><span style="font-size:18px">🌸</span><span class="muted" style="font-size:11px">spring</span></div>
+        <div style="font-weight:800;color:#181698;margin-top:6px">春型</div>
+        <div class="muted" style="margin:4px 0 10px">明亮、轻盈、带一点暖意的清透感</div>
+        <div class="row gap8"><div class="swatch" style="width:40px;height:26px;background:#FFB08A"></div><div class="swatch" style="width:40px;height:26px;background:#FFC9A0"></div><div class="swatch" style="width:40px;height:26px;background:#FFE9A0"></div><div class="swatch" style="width:40px;height:26px;background:#C8F0C0"></div></div>
+      </div><div class="glass" style="padding:16px;border-radius:16px;background:rgba(255,255,255,.6)">
+        <div class="row" style="justify-content:space-between"><span style="font-size:18px">🫧</span><span class="muted" style="font-size:11px">summer</span></div>
+        <div style="font-weight:800;color:#181698;margin-top:6px">夏型</div>
+        <div class="muted" style="margin:4px 0 10px">柔雾、冷调、低对比</div>
+        <div class="row gap8"><div class="swatch" style="width:40px;height:26px;background:#A9C7E8"></div><div class="swatch" style="width:40px;height:26px;background:#C9B4DF"></div><div class="swatch" style="width:40px;height:26px;background:#DDBFD1"></div><div class="swatch" style="width:40px;height:26px;background:#F4F8FE"></div></div>
+      </div><div class="glass" style="padding:16px;border-radius:16px;background:rgba(255,255,255,.6)">
+        <div class="row" style="justify-content:space-between"><span style="font-size:18px">🍂</span><span class="muted" style="font-size:11px">autumn</span></div>
+        <div style="font-weight:800;color:#181698;margin-top:6px">秋型</div>
+        <div class="muted" style="margin:4px 0 10px">温润、浓郁、自然</div>
+        <div class="row gap8"><div class="swatch" style="width:40px;height:26px;background:#9A6138"></div><div class="swatch" style="width:40px;height:26px;background:#C96B3E"></div><div class="swatch" style="width:40px;height:26px;background:#C8A338"></div><div class="swatch" style="width:40px;height:26px;background:#F2E4D0"></div></div>
+      </div><div class="glass" style="padding:16px;border-radius:16px;background:rgba(255,255,255,.6)">
+        <div class="row" style="justify-content:space-between"><span style="font-size:18px">❄️</span><span class="muted" style="font-size:11px">winter</span></div>
+        <div style="font-weight:800;color:#181698;margin-top:6px">冬型</div>
+        <div class="muted" style="margin:4px 0 10px">清冷、高对比、利落</div>
+        <div class="row gap8"><div class="swatch" style="width:40px;height:26px;background:#1B2D8F"></div><div class="swatch" style="width:40px;height:26px;background:#E91B4C"></div><div class="swatch" style="width:40px;height:26px;background:#F4F8FF"></div><div class="swatch" style="width:40px;height:26px;background:#0F1738"></div></div>
+      </div>
+    </div>
+  </div></div><div class="foot">ColorSense · 色彩慢慢淡出，灵感继续延展<br>© 2026 Color Lab. Built by ZCR×LYX.</div></div></body></html>

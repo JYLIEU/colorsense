@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#deebfd"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<g id="layer-shapes" data-name="Shapes">
+<rect x="0" y="0" width="1600" height="900" fill="url(#bgGrad)"/>
+<ellipse cx="105" cy="75" rx="330" ry="255" fill="#81bfe9" fill-opacity="0.30" filter="url(#soft)"/>
+<ellipse cx="1540" cy="85" rx="320" ry="225" fill="#578af4" fill-opacity="0.18" filter="url(#soft)"/>
+<ellipse cx="1152" cy="880" rx="280" ry="260" fill="#81bfe9" fill-opacity="0.24" filter="url(#soft)"/>
+<rect x="560.0" y="40.0" width="480.0" height="68.0" rx="18" fill="#181698"/>
+<rect x="180.0" y="178.0" width="220.0" height="56.0" rx="14" fill="#e8f0ff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="180.0" y="268.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="180.0" y="344.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="180.0" y="420.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="180.0" y="496.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="180.0" y="572.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="520.0" y="178.0" width="220.0" height="56.0" rx="14" fill="#e8f0ff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="520.0" y="268.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="520.0" y="344.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="520.0" y="420.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="520.0" y="496.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="860.0" y="178.0" width="220.0" height="56.0" rx="14" fill="#e8f0ff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="860.0" y="268.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="860.0" y="344.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="860.0" y="420.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="860.0" y="496.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="860.0" y="572.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1200.0" y="178.0" width="220.0" height="56.0" rx="14" fill="#e8f0ff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="1200.0" y="268.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1200.0" y="344.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1200.0" y="420.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1200.0" y="496.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1200.0" y="572.0" width="220.0" height="52.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+</g>
+<g id="layer-lines" data-name="Lines">
+<polyline points="800.0,108.0 800.0,140.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="290.0,140.0 1310.0,140.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="290.0,140.0 290.0,178.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="630.0,140.0 630.0,178.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="970.0,140.0 970.0,178.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="1310.0,140.0 1310.0,178.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="290.0,234.0 290.0,624.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="630.0,234.0 630.0,548.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="970.0,234.0 970.0,624.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="1310.0,234.0 1310.0,624.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+</g>
+<g id="layer-text" data-name="Text">
+<text x="661.0" y="84.0" font-family="Microsoft YaHei" font-size="20" font-weight="bold" fill="#ffffff">ColorSense 智能色彩穿搭平台</text>
+<text x="258.0" y="213.0" font-family="Microsoft YaHei" font-size="16" font-weight="bold" fill="#181698">色彩诊断</text>
+<text x="248.0" y="299.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">照片上传与校验</text>
+<text x="248.0" y="375.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">人脸与肤色分析</text>
+<text x="248.0" y="451.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">季型与色板报告</text>
+<text x="254.0" y="527.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">诊断历史管理</text>
+<text x="260.0" y="603.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">四季知识库</text>
+<text x="598.0" y="213.0" font-family="Microsoft YaHei" font-size="16" font-weight="bold" fill="#181698">衣橱管理</text>
+<text x="588.0" y="299.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">单品录入与分类</text>
+<text x="594.0" y="375.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">适穿天气标签</text>
+<text x="594.0" y="451.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">色彩季型标注</text>
+<text x="588.0" y="527.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">衣橱统计与筛选</text>
+<text x="930.0" y="213.0" font-family="Microsoft YaHei" font-size="16" font-weight="bold" fill="#181698">穿搭与创作</text>
+<text x="934.0" y="299.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">穿搭灵感生成</text>
+<text x="940.0" y="375.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">搭配工作室</text>
+<text x="940.0" y="451.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">创作工作台</text>
+<text x="928.0" y="527.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">多平台文案生成</text>
+<text x="946.0" y="603.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">一键分发</text>
+<text x="1270.0" y="213.0" font-family="Microsoft YaHei" font-size="16" font-weight="bold" fill="#181698">社区与治理</text>
+<text x="1280.0" y="299.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">社区信息流</text>
+<text x="1280.0" y="375.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">互动与收藏</text>
+<text x="1280.0" y="451.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">举报与申诉</text>
+<text x="1280.0" y="527.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">审核工作台</text>
+<text x="1268.0" y="603.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">管理后台与看板</text>
+<text x="60.0" y="863.0" font-family="Microsoft YaHei" font-size="12" fill="#8c9ab0">A：诊断与衣橱    B：穿搭灵感与生图    C：用户体系与美学社区    D：公共环境与资源存储</text>
+</g>
+</svg>
