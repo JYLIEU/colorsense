@@ -9,11 +9,10 @@ export function snapshotForSave(document: EditorDocument, wardrobe: WardrobeSnap
         canvasConfig: { coordinateSystem: "logical-center", activeCanvasId: "canvas-1" },
         items: canvas.items.map(item => { const asset = wardrobe.assets.find(a => a.itemId === item.itemId); if (!asset)
             throw Error("单品资料缺失，无法保存引用"); return { ...item, slot: item.category, name: asset.name, source: wardrobe.mode === "demo" ? "demo" : "wardrobe", sourceOwnerUserId: asset.ownerUserId }; }),
-        cover: { resourceId: null, mediaType: null, width: 1080, height: 1350, status: "unavailable" },
     });
 }
 export type AssetAvailability = "available" | "not_found" | "forbidden" | "expired" | "integration_unavailable" | "network_error";
-export function hydrateComposition(value: SavedComposition, wardrobe: WardrobeSnapshot, resolution: Readonly<Record<string, AssetAvailability>> = {}) {
+export function hydrateComposition(value: SavedComposition, wardrobe: WardrobeSnapshot, resolution: Readonly<Record<string, AssetAvailability>> = {}, backgroundFile: File | null = null) {
     const saved = SavedCompositionSchema.parse(value), issues: Array<{
         itemId: string;
         status: AssetAvailability;
@@ -32,12 +31,12 @@ export function hydrateComposition(value: SavedComposition, wardrobe: WardrobeSn
         return asset!;
     });
     const document: EditorDocument = { compositionId: saved.compositionId, canvases: { 'canvas-1': {
-                canvasVersion: saved.snapshot.canvasSchemaVersion, backgroundColor: saved.snapshot.backgroundColor, backgroundResourceId: null, backgroundImagePreview: null,
+                canvasVersion: saved.snapshot.canvasSchemaVersion, backgroundColor: saved.snapshot.backgroundColor, backgroundResourceId: null, backgroundImagePreview: backgroundFile,
                 items: saved.snapshot.items.map(({ itemId, category, resourceId, x, y, width, height, scale, rotation, zIndex, visible, locked, ownership }) => ({ itemId, category, resourceId, x, y, width, height, scale, rotation, zIndex, visible, locked, ownership })),
             } } };
     return { document, wardrobe: { ...wardrobe, assets: [...wardrobe.assets.filter(a => !assets.some(b => b.itemId === a.itemId)), ...assets], visuals }, issues };
 }
-/** 保存确认的只是JSON，绝不把本地File标记为已经持久化。 */
+/** 保留当前内存中的背景File作为编辑基线；服务端持久化的是独立私有资源引用。 */
 export function savedBaseline(document: EditorDocument, compositionId: string): EditorDocument {
-    return { ...document, compositionId, canvases: Object.fromEntries(Object.entries(document.canvases).map(([key, c]) => [key, { ...c, backgroundImagePreview: null }])) };
+    return { ...document, compositionId };
 }

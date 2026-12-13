@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#deebfd"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<g id="layer-shapes" data-name="Shapes">
+<rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+<ellipse cx="105" cy="75" rx="330" ry="255" fill="#81bfe9" fill-opacity="0.30" filter="url(#soft)"/>
+<ellipse cx="1380" cy="85" rx="320" ry="225" fill="#578af4" fill-opacity="0.18" filter="url(#soft)"/>
+<ellipse cx="1036" cy="880" rx="280" ry="260" fill="#81bfe9" fill-opacity="0.24" filter="url(#soft)"/>
+<rect x="0.0" y="0.0" width="300.0" height="900.0" rx="0" fill="#ffffff"/>
+<rect x="28.0" y="26.0" width="36.0" height="36.0" rx="12" fill="#181698"/>
+<rect x="20.0" y="130.0" width="260.0" height="44.0" rx="12" fill="#eef5ff"/>
+<rect x="900.0" y="26.0" width="130.0" height="40.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="330.0" y="104.0" width="236.0" height="134.0" rx="18" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="586.0" y="104.0" width="236.0" height="134.0" rx="18" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="842.0" y="104.0" width="236.0" height="134.0" rx="18" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1098.0" y="104.0" width="236.0" height="134.0" rx="18" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="330.0" y="260.0" width="570.0" height="260.0" rx="20" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="372.0" y="410.0" width="32.0" height="60.0" rx="6" fill="#578af4"/>
+<rect x="442.0" y="378.0" width="32.0" height="92.0" rx="6" fill="#578af4"/>
+<rect x="512.0" y="396.0" width="32.0" height="74.0" rx="6" fill="#578af4"/>
+<rect x="582.0" y="350.0" width="32.0" height="120.0" rx="6" fill="#578af4"/>
+<rect x="652.0" y="322.0" width="32.0" height="148.0" rx="6" fill="#578af4"/>
+<rect x="722.0" y="338.0" width="32.0" height="132.0" rx="6" fill="#578af4"/>
+<rect x="792.0" y="302.0" width="32.0" height="168.0" rx="6" fill="#181698"/>
+<rect x="920.0" y="260.0" width="420.0" height="260.0" rx="20" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1036.0" y="325.0" width="276.0" height="10.0" rx="5" fill="#ecf2fb"/>
+<rect x="1036.0" y="325.0" width="198.7" height="10.0" rx="5" fill="#2b9c74"/>
+<rect x="1036.0" y="371.0" width="276.0" height="10.0" rx="5" fill="#ecf2fb"/>
+<rect x="1036.0" y="371.0" width="38.6" height="10.0" rx="5" fill="#c48a26"/>
+<rect x="1036.0" y="417.0" width="276.0" height="10.0" rx="5" fill="#ecf2fb"/>
+<rect x="1036.0" y="417.0" width="24.8" height="10.0" rx="5" fill="#c04e4e"/>
+<rect x="1036.0" y="463.0" width="276.0" height="10.0" rx="5" fill="#ecf2fb"/>
+<rect x="1036.0" y="463.0" width="13.8" height="10.0" rx="5" fill="#578af4"/>
+<rect x="330.0" y="542.0" width="1010.0" height="258.0" rx="20" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="1120.0" y="600.0" width="74.0" height="26.0" rx="13" fill="#eef5ff"/>
+<rect x="1120.0" y="646.0" width="74.0" height="26.0" rx="13" fill="#eef5ff"/>
+<rect x="1120.0" y="692.0" width="74.0" height="26.0" rx="13" fill="#eef5ff"/>
+<rect x="1120.0" y="738.0" width="74.0" height="26.0" rx="13" fill="#eef5ff"/>
+</g>
+<g id="layer-lines" data-name="Lines">
+<polyline points="300.0,0.0 300.0,900.0" fill="none" stroke="#cbdcf0" stroke-width="1"/>
+</g>
+<g id="layer-text" data-name="Text">
+<text x="38.0" y="53.0" font-family="Microsoft YaHei" font-size="20" font-weight="bold" fill="#ffffff">C</text>
+<text x="76.0" y="50.0" font-family="Microsoft YaHei" font-size="17" font-weight="bold" fill="#181698">管理后台</text>
+<text x="28.0" y="100.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">超级管理员 · 会话已隔离</text>
+<text x="40.0" y="154.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#181698">工作台概览</text>
+<text x="40.0" y="206.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">运营看板</text>
+<text x="40.0" y="258.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">内容审核</text>
+<text x="40.0" y="310.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">举报工单</text>
+<text x="40.0" y="362.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">审核日志</text>
+<text x="40.0" y="414.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">账号管理</text>
+<text x="40.0" y="466.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">会话信息</text>
+<text x="330.0" y="56.0" font-family="Microsoft YaHei" font-size="24" font-weight="bold" fill="#181698">工作台概览</text>
+<text x="330.0" y="82.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">基于 CloudBase 实时数据的社区内容审核、举报申诉与治理总览。</text>
+<text x="945.5" y="51.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">近 7 天</text>
+<text x="348.0" y="133.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">新增用户</text>
+<text x="348.0" y="180.0" font-family="Microsoft YaHei" font-size="32" font-weight="bold" fill="#181698">128</text>
+<text x="348.0" y="212.0" font-family="Microsoft YaHei" font-size="11" fill="#578af4">+18%  较上周期</text>
+<text x="604.0" y="133.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">新增作品</text>
+<text x="604.0" y="180.0" font-family="Microsoft YaHei" font-size="32" font-weight="bold" fill="#181698">64</text>
+<text x="604.0" y="212.0" font-family="Microsoft YaHei" font-size="11" fill="#181698">+9%  较上周期</text>
+<text x="860.0" y="133.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">互动总量</text>
+<text x="860.0" y="180.0" font-family="Microsoft YaHei" font-size="32" font-weight="bold" fill="#181698">2,846</text>
+<text x="860.0" y="212.0" font-family="Microsoft YaHei" font-size="11" fill="#2b9c74">+22%  较上周期</text>
+<text x="1116.0" y="133.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">治理操作</text>
+<text x="1116.0" y="180.0" font-family="Microsoft YaHei" font-size="32" font-weight="bold" fill="#181698">12</text>
+<text x="1116.0" y="212.0" font-family="Microsoft YaHei" font-size="11" fill="#c48a26">-3%  较上周期</text>
+<text x="352.0" y="298.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">互动趋势</text>
+<text x="376.0" y="488.0" font-family="Microsoft YaHei" font-size="9" fill="#a0acbe">12/03</text>
+<text x="446.0" y="488.0" font-family="Microsoft YaHei" font-size="9" fill="#a0acbe"></text>
+<text x="516.0" y="488.0" font-family="Microsoft YaHei" font-size="9" fill="#a0acbe">12/05</text>
+<text x="586.0" y="488.0" font-family="Microsoft YaHei" font-size="9" fill="#a0acbe"></text>
+<text x="656.0" y="488.0" font-family="Microsoft YaHei" font-size="9" fill="#a0acbe">12/07</text>
+<text x="726.0" y="488.0" font-family="Microsoft YaHei" font-size="9" fill="#a0acbe"></text>
+<text x="796.0" y="488.0" font-family="Microsoft YaHei" font-size="9" fill="#a0acbe">今天</text>
+<text x="942.0" y="298.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">治理分布</text>
+<text x="942.0" y="334.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">内容通过</text>
+<text x="942.0" y="380.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">内容驳回</text>
+<text x="942.0" y="426.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">举报成立</text>
+<text x="942.0" y="472.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">申诉通过</text>
+<text x="352.0" y="580.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">跨模块接入状态</text>
+<text x="352.0" y="617.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">衣橱 / 诊断 / 穿搭记录</text>
+<text x="1142.0" y="617.0" font-family="Microsoft YaHei" font-size="10" font-weight="bold" fill="#2b9c74">已接入</text>
+<text x="1220.0" y="616.0" font-family="Microsoft YaHei" font-size="11" fill="#578af4">查看明细 ›</text>
+<text x="352.0" y="663.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">创作草稿与生成任务</text>
+<text x="1142.0" y="663.0" font-family="Microsoft YaHei" font-size="10" font-weight="bold" fill="#2b9c74">已接入</text>
+<text x="1220.0" y="662.0" font-family="Microsoft YaHei" font-size="11" fill="#578af4">查看明细 ›</text>
+<text x="352.0" y="709.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">社区投稿与媒体资源</text>
+<text x="1142.0" y="709.0" font-family="Microsoft YaHei" font-size="10" font-weight="bold" fill="#2b9c74">已接入</text>
+<text x="1220.0" y="708.0" font-family="Microsoft YaHei" font-size="11" fill="#578af4">查看明细 ›</text>
+<text x="352.0" y="755.0" font-family="Microsoft YaHei" font-size="12" fill="#262e46">心愿单 / 社交账号绑定</text>
+<text x="1142.0" y="755.0" font-family="Microsoft YaHei" font-size="10" font-weight="bold" fill="#c48a26">待联调</text>
+<text x="1220.0" y="754.0" font-family="Microsoft YaHei" font-size="11" fill="#578af4">查看明细 ›</text>
+<text x="100.0" y="867.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#96a4ba">P15  管理后台</text>
+<text x="1240.0" y="865.0" font-family="Microsoft YaHei" font-size="12" fill="#aab6c8">ColorSense 原型稿 v1.0</text>
+</g>
+</svg>

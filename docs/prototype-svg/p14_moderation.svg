@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#deebfd"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<g id="layer-shapes" data-name="Shapes">
+<rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+<ellipse cx="105" cy="75" rx="330" ry="255" fill="#81bfe9" fill-opacity="0.30" filter="url(#soft)"/>
+<ellipse cx="1380" cy="85" rx="320" ry="225" fill="#578af4" fill-opacity="0.18" filter="url(#soft)"/>
+<ellipse cx="1036" cy="880" rx="280" ry="260" fill="#81bfe9" fill-opacity="0.24" filter="url(#soft)"/>
+<rect x="0.0" y="0.0" width="300.0" height="900.0" rx="0" fill="#ffffff"/>
+<rect x="28.0" y="26.0" width="36.0" height="36.0" rx="12" fill="#181698"/>
+<rect x="20.0" y="130.0" width="260.0" height="44.0" rx="12" fill="#eef5ff"/>
+<rect x="20.0" y="806.0" width="260.0" height="44.0" rx="12" fill="#f7faff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="330.0" y="104.0" width="570.0" height="696.0" rx="22" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="348.0" y="126.0" width="168.0" height="154.0" rx="12" fill="#7A3B1E"/>
+<rect x="534.0" y="218.0" width="100.0" height="36.0" rx="10" fill="#181698"/>
+<rect x="646.0" y="218.0" width="102.0" height="36.0" rx="10" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="760.0" y="218.0" width="116.0" height="36.0" rx="10" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="348.0" y="344.0" width="168.0" height="154.0" rx="12" fill="#2F4B3F"/>
+<rect x="534.0" y="436.0" width="100.0" height="36.0" rx="10" fill="#181698"/>
+<rect x="646.0" y="436.0" width="102.0" height="36.0" rx="10" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="760.0" y="436.0" width="116.0" height="36.0" rx="10" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="348.0" y="562.0" width="168.0" height="154.0" rx="12" fill="#6B6B3A"/>
+<rect x="534.0" y="654.0" width="100.0" height="36.0" rx="10" fill="#181698"/>
+<rect x="646.0" y="654.0" width="102.0" height="36.0" rx="10" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="760.0" y="654.0" width="116.0" height="36.0" rx="10" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="920.0" y="104.0" width="420.0" height="696.0" rx="22" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="948.0" y="162.0" width="364.0" height="268.0" rx="14" fill="#7A3B1E"/>
+<rect x="948.0" y="544.0" width="90.0" height="28.0" rx="14" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="1046.0" y="544.0" width="79.0" height="28.0" rx="14" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="948.0" y="592.0" width="364.0" height="48.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="948.0" y="654.0" width="364.0" height="66.0" rx="12" fill="#f7faff"/>
+<rect x="948.0" y="740.0" width="172.0" height="40.0" rx="14" fill="#181698"/>
+<rect x="1132.0" y="740.0" width="180.0" height="40.0" rx="14" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+</g>
+<g id="layer-lines" data-name="Lines">
+<polyline points="300.0,0.0 300.0,900.0" fill="none" stroke="#cbdcf0" stroke-width="1"/>
+<polyline points="348.0,304.0 882.0,304.0" fill="none" stroke="#eef3fa" stroke-width="1"/>
+<polyline points="348.0,522.0 882.0,522.0" fill="none" stroke="#eef3fa" stroke-width="1"/>
+<polyline points="348.0,740.0 882.0,740.0" fill="none" stroke="#eef3fa" stroke-width="1"/>
+</g>
+<g id="layer-text" data-name="Text">
+<text x="38.0" y="53.0" font-family="Microsoft YaHei" font-size="20" font-weight="bold" fill="#ffffff">C</text>
+<text x="76.0" y="50.0" font-family="Microsoft YaHei" font-size="17" font-weight="bold" fill="#181698">审核工作台</text>
+<text x="28.0" y="101.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">审核员 / 林审核</text>
+<text x="40.0" y="155.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#181698">内容审核</text>
+<text x="40.0" y="211.0" font-family="Microsoft YaHei" font-size="14" fill="#6e7c98">举报工单</text>
+<text x="40.0" y="267.0" font-family="Microsoft YaHei" font-size="14" fill="#6e7c98">申诉处理</text>
+<text x="40.0" y="323.0" font-family="Microsoft YaHei" font-size="14" fill="#6e7c98">审核日志</text>
+<text x="126.0" y="833.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">退出登录</text>
+<text x="330.0" y="58.0" font-family="Microsoft YaHei" font-size="24" font-weight="bold" fill="#181698">内容审核</text>
+<text x="330.0" y="84.0" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">待审核 6 条 · 今日已处理 18 条 · 平均处理时长 2 分 12 秒</text>
+<text x="534.0" y="144.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#262e46">深秋通勤｜焦糖风衣的一周</text>
+<text x="534.0" y="172.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">作者：林小满 · 来源：创作工作台 · AI 标识已开启</text>
+<text x="534.0" y="196.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">话题：#深秋型穿搭 #通勤配色 · 图片 3 张</text>
+<text x="572.0" y="241.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#ffffff">通过</text>
+<text x="685.0" y="241.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#181698">驳回</text>
+<text x="796.0" y="240.5" font-family="Microsoft YaHei" font-size="11" fill="#181698">查看详情</text>
+<text x="534.0" y="362.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#262e46">低饱和军绿，也可以很松弛</text>
+<text x="534.0" y="390.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">作者：林小满 · 来源：创作工作台 · AI 标识已开启</text>
+<text x="534.0" y="414.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">话题：#深秋型穿搭 #通勤配色 · 图片 3 张</text>
+<text x="572.0" y="459.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#ffffff">通过</text>
+<text x="685.0" y="459.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#181698">驳回</text>
+<text x="796.0" y="458.5" font-family="Microsoft YaHei" font-size="11" fill="#181698">查看详情</text>
+<text x="534.0" y="580.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#262e46">橄榄绿配砖红，意外好看</text>
+<text x="534.0" y="608.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">作者：林小满 · 来源：创作工作台 · AI 标识已开启</text>
+<text x="534.0" y="632.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">话题：#深秋型穿搭 #通勤配色 · 图片 3 张</text>
+<text x="572.0" y="677.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#ffffff">通过</text>
+<text x="685.0" y="677.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#181698">驳回</text>
+<text x="796.0" y="676.5" font-family="Microsoft YaHei" font-size="11" fill="#181698">查看详情</text>
+<text x="948.0" y="144.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">内容预览</text>
+<text x="1088.0" y="302.0" font-family="Microsoft YaHei" font-size="14" fill="#ffffff">待审帖子主图</text>
+<text x="948.0" y="470.0" font-family="Microsoft YaHei" font-size="17" font-weight="bold" fill="#262e46">深秋通勤｜焦糖风衣的一周</text>
+<text x="948.0" y="499.0" font-family="Microsoft YaHei" font-size="12" fill="#5a6882">今天用焦糖风衣搭配米色针织，配一条军绿工装裤……</text>
+<text x="962.0" y="561.5" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">#深秋型穿搭</text>
+<text x="1060.0" y="561.5" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">#通勤配色</text>
+<text x="962.0" y="617.0" font-family="Microsoft YaHei" font-size="12" fill="#9eacc2">填写驳回理由（驳回时必填）</text>
+<text x="964.0" y="680.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">审核要点：图片清晰度 / 是否含违规内容 /</text>
+<text x="964.0" y="702.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98">AI 标识是否开启 / 授权是否完整</text>
+<text x="1001.5" y="765.5" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#ffffff">通过并公开</text>
+<text x="1209.0" y="765.5" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#181698">驳回</text>
+<text x="100.0" y="867.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#96a4ba">P14  审核工作台</text>
+<text x="1240.0" y="865.0" font-family="Microsoft YaHei" font-size="12" fill="#aab6c8">ColorSense 原型稿 v1.0</text>
+</g>
+</svg>

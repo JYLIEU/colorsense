@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>历史记录 · ColorSense</title><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#f4f8fe;color:#262e46;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:14px}
+.page{width:1440px;height:900px;position:relative;overflow:hidden;background:radial-gradient(circle at 8% 6%,rgba(173,220,230,.55),transparent 34rem),radial-gradient(circle at 92% 4%,rgba(129,191,233,.42),transparent 32rem),radial-gradient(circle at 70% 70%,rgba(87,138,244,.10),transparent 36rem),linear-gradient(180deg,#f8fbff 0%,#f4f8fe 46%,#eef6ff 100%)}
+.nav{position:absolute;top:0;left:0;width:100%;height:62px;display:flex;align-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(129,191,233,.2);z-index:9}
+.nav-in{width:1200px;margin:0 auto;display:flex;align-items:center}
+.brand{font-size:19px;font-weight:800;color:#181698;letter-spacing:.2px}
+.menu{margin-left:auto;display:flex;align-items:center;gap:25px}
+.menu a{font-size:13px;color:#667694;text-decoration:none}
+.menu a.on{color:#181698;font-weight:700}
+.chip{margin-left:22px;display:flex;align-items:center;gap:7px;border-radius:20px;background:#fff;border:1px solid rgba(129,191,233,.45);padding:6px 13px;font-size:12px;font-weight:600;color:#181698}
+.avatar{width:19px;height:19px;border-radius:50%;background:#e8eeff;color:#181698;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.main{position:absolute;left:120px;top:92px;width:1200px}
+.foot{position:absolute;left:0;bottom:14px;width:100%;text-align:center;color:#8f9bb2;font-size:11px;line-height:1.7}
+.glass{background:rgba(255,255,255,.72);border:1px solid rgba(129,191,233,.28);border-radius:24px;box-shadow:0 24px 60px -24px rgba(24,22,152,.12);backdrop-filter:blur(18px)}
+.h1{font-size:30px;font-weight:800;color:#181698;margin:0 0 8px}
+.h2{font-size:19px;font-weight:800;color:#181698;margin:0 0 8px}
+.h3{font-size:15px;font-weight:700;color:#181698;margin:0 0 8px}
+.sub{font-size:13px;color:#667694;line-height:1.8;margin:0}
+.muted{font-size:12px;color:#8f9bb2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 20px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;border:none;cursor:pointer}
+.primary{background:#181698;color:#fff}
+.blue{background:#578af4;color:#fff;box-shadow:0 16px 34px rgba(87,138,244,.28)}
+.ghost{background:rgba(255,255,255,.66);color:#181698;border:1px solid rgba(129,191,233,.4)}
+.soft{background:rgba(255,255,255,.5);color:#667694;border:1px solid rgba(129,191,233,.22)}
+.row{display:flex}.gap8{gap:8px}.gap12{gap:12px}.gap16{gap:16px}.gap20{gap:20px}.col{flex-direction:column}
+.tag{display:inline-flex;align-items:center;border-radius:9px;background:rgba(232,238,255,.92);color:#4b57c9;padding:4px 10px;font-size:11px;font-weight:600}
+.tag.on{background:#181698;color:#fff}
+.tag.amber{background:#fff6e6;color:#a06a12}
+.tag.green{background:#e9f8ef;color:#2c7a4b}
+.inp{background:rgba(255,255,255,.82);border:1px solid rgba(129,191,233,.34);border-radius:12px;padding:10px 13px;font-size:13px;color:#8f9bb2;display:flex;align-items:center}
+.lab{font-size:12px;font-weight:700;color:#181698;margin:12px 0 6px}
+.div{height:1px;background:rgba(129,191,233,.25);margin:16px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(129,191,233,.3);padding:5px 12px;font-size:12px;font-weight:700;color:#181698}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.swatch{border-radius:12px}
+.table{width:100%;border-collapse:collapse;font-size:12px}
+.table th{text-align:left;color:#8f9bb2;font-weight:600;padding:10px 12px;border-bottom:1px solid rgba(129,191,233,.28)}
+.table td{padding:12px;border-bottom:1px solid rgba(129,191,233,.16);color:#3c4763}
+.stat{font-size:26px;font-weight:800;color:#181698;margin:6px 0 2px}
+.empty{border-radius:18px;border:1px dashed rgba(129,191,233,.5);background:rgba(255,255,255,.5);padding:34px;text-align:center;color:#8f9bb2;font-size:12px}
+.side{width:238px;flex:0 0 238px}
+.side-item{display:flex;align-items:center;gap:9px;border-radius:11px;padding:9px 12px;font-size:13px;color:#3c4763;margin-bottom:3px}
+.side-item.on{background:#181698;color:#fff;font-weight:700}
+.side-cap{font-size:11px;color:#8f9bb2;font-weight:700;margin:14px 0 6px 12px}
+</style></head><body><div class="page"><div class="nav"><div class="nav-in"><a class="brand" href="P01-首页.html" style="text-decoration:none">ColorSense</a><div class="menu"><a href="P01-首页.html" class="">返回首页</a><a href="P12-美学社区.html" class="">美学社区</a><a href="P10-创作工作台.html" class="">创作工作台</a><a href="P03-诊断上传.html" class="">开始诊断</a><a href="P07-数字衣橱.html" class="">我的衣橱</a><a href="P09-搭配创作.html" class="">搭配创作</a><a href="P06-历史记录.html" class="on">历史记录</a><a href="P15-个人中心.html" class="">个人中心</a></div><div class="chip"><span class="avatar">R</span>rachelzcr2022</div></div></div><div class="main">
+  <h1 class="h1">历史记录</h1>
+  <div class="row gap8" style="margin-top:16px">
+    <span class="tag on" style="padding:7px 16px">◔ 诊断记录</span>
+    <span class="tag" style="padding:7px 16px;background:rgba(255,255,255,.7)">⌂ 穿搭日记</span>
+  </div>
+  <div class="glass" style="margin-top:20px;padding:26px 28px;border-radius:20px">
+    <div class="h2" style="font-size:17px">还没有诊断记录</div>
+    <p class="sub" style="margin-top:6px">上传一张正面照片后，这里会显示你的历史诊断。</p>
+    <a class="btn blue" style="margin-top:16px" href="P03-诊断上传.html">去上传照片</a>
+  </div>
+  <div class="muted" style="margin-top:14px">当前测试账号暂无历史数据，页面按真实空状态呈现。</div></div><div class="foot">ColorSense · 色彩慢慢淡出，灵感继续延展<br>© 2026 Color Lab. Built by ZCR×LYX.</div></div></body></html>

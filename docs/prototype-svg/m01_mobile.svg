@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#deebfd"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<g id="layer-shapes" data-name="Shapes">
+<rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+<ellipse cx="105" cy="75" rx="330" ry="255" fill="#81bfe9" fill-opacity="0.30" filter="url(#soft)"/>
+<ellipse cx="1380" cy="85" rx="320" ry="225" fill="#578af4" fill-opacity="0.18" filter="url(#soft)"/>
+<ellipse cx="1036" cy="880" rx="280" ry="260" fill="#81bfe9" fill-opacity="0.24" filter="url(#soft)"/>
+<rect x="130.0" y="150.0" width="320.0" height="660.0" rx="34" fill="#ffffff" stroke="#d2e0f0" stroke-width="2"/>
+<rect x="138.0" y="158.0" width="304.0" height="644.0" rx="28" fill="#f6faff"/>
+<rect x="248.0" y="168.0" width="84.0" height="14.0" rx="7" fill="#e2eaf6"/>
+<rect x="150.0" y="228.0" width="280.0" height="36.0" rx="18" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="150.0" y="280.0" width="280.0" height="106.0" rx="14" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="158.0" y="288.0" width="122.0" height="90.0" rx="10" fill="#7A3B1E"/>
+<rect x="150.0" y="400.0" width="280.0" height="106.0" rx="14" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="158.0" y="408.0" width="122.0" height="90.0" rx="10" fill="#2F4B3F"/>
+<rect x="150.0" y="520.0" width="280.0" height="106.0" rx="14" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="158.0" y="528.0" width="122.0" height="90.0" rx="10" fill="#6B6B3A"/>
+<rect x="150.0" y="640.0" width="280.0" height="106.0" rx="14" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="158.0" y="648.0" width="122.0" height="90.0" rx="10" fill="#8A2E3B"/>
+<rect x="138.0" y="746.0" width="304.0" height="56.0" rx="0" fill="#ffffff"/>
+<rect x="530.0" y="150.0" width="320.0" height="660.0" rx="34" fill="#ffffff" stroke="#d2e0f0" stroke-width="2"/>
+<rect x="538.0" y="158.0" width="304.0" height="644.0" rx="28" fill="#f6faff"/>
+<rect x="648.0" y="168.0" width="84.0" height="14.0" rx="7" fill="#e2eaf6"/>
+<rect x="550.0" y="228.0" width="280.0" height="36.0" rx="12" fill="#e8f0ff"/>
+<rect x="550.0" y="276.0" width="280.0" height="64.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="550.0" y="352.0" width="280.0" height="64.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="550.0" y="428.0" width="280.0" height="64.0" rx="12" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="550.0" y="510.0" width="280.0" height="160.0" rx="14" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+<rect x="550.0" y="690.0" width="280.0" height="42.0" rx="12" fill="#181698"/>
+<rect x="930.0" y="150.0" width="320.0" height="660.0" rx="34" fill="#ffffff" stroke="#d2e0f0" stroke-width="2"/>
+<rect x="938.0" y="158.0" width="304.0" height="644.0" rx="28" fill="#f6faff"/>
+<rect x="1048.0" y="168.0" width="84.0" height="14.0" rx="7" fill="#e2eaf6"/>
+<rect x="950.0" y="228.0" width="280.0" height="302.0" rx="14" fill="#7A3B1E"/>
+<rect x="962.0" y="602.0" width="256.0" height="10.0" rx="4" fill="#e9eff8"/>
+<rect x="962.0" y="622.0" width="256.0" height="10.0" rx="4" fill="#e9eff8"/>
+<rect x="962.0" y="642.0" width="256.0" height="10.0" rx="4" fill="#e9eff8"/>
+<rect x="962.0" y="662.0" width="256.0" height="10.0" rx="4" fill="#e9eff8"/>
+<rect x="938.0" y="720.0" width="304.0" height="82.0" rx="0" fill="#ffffff"/>
+</g>
+<g id="layer-lines" data-name="Lines">
+
+</g>
+<g id="layer-text" data-name="Text">
+<text x="100.0" y="88.0" font-family="Microsoft YaHei" font-size="26" font-weight="bold" fill="#181698">移动端适配</text>
+<text x="100.0" y="117.0" font-family="Microsoft YaHei" font-size="14" fill="#6e7c98">社区、创作与帖子详情在小屏下采用底部操作栏与单列信息流。</text>
+<text x="152.0" y="210.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">美学社区</text>
+<text x="164.0" y="250.0" font-family="Microsoft YaHei" font-size="11" fill="#9eacc2">搜索穿搭关键词</text>
+<text x="290.0" y="305.0" font-family="Microsoft YaHei" font-size="10" font-weight="bold" fill="#262e46">深秋通勤｜焦糖风衣</text>
+<text x="290.0" y="330.0" font-family="Microsoft YaHei" font-size="9" fill="#96a4ba">点赞 128 · 评论 12</text>
+<text x="290.0" y="425.0" font-family="Microsoft YaHei" font-size="10" font-weight="bold" fill="#262e46">深秋通勤｜焦糖风衣</text>
+<text x="290.0" y="450.0" font-family="Microsoft YaHei" font-size="9" fill="#96a4ba">点赞 128 · 评论 12</text>
+<text x="290.0" y="545.0" font-family="Microsoft YaHei" font-size="10" font-weight="bold" fill="#262e46">深秋通勤｜焦糖风衣</text>
+<text x="290.0" y="570.0" font-family="Microsoft YaHei" font-size="9" fill="#96a4ba">点赞 128 · 评论 12</text>
+<text x="290.0" y="665.0" font-family="Microsoft YaHei" font-size="10" font-weight="bold" fill="#262e46">深秋通勤｜焦糖风衣</text>
+<text x="290.0" y="690.0" font-family="Microsoft YaHei" font-size="9" fill="#96a4ba">点赞 128 · 评论 12</text>
+<text x="166.0" y="775.0" font-family="Microsoft YaHei" font-size="10" fill="#6e7c98">首页</text>
+<text x="238.0" y="775.0" font-family="Microsoft YaHei" font-size="10" font-weight="bold" fill="#181698">社区</text>
+<text x="310.0" y="775.0" font-family="Microsoft YaHei" font-size="10" fill="#6e7c98">创作</text>
+<text x="382.0" y="775.0" font-family="Microsoft YaHei" font-size="10" fill="#6e7c98">我的</text>
+<text x="257.5" y="839.5" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#6e7c98">社区信息流</text>
+<text x="552.0" y="210.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">创作工作台</text>
+<text x="562.0" y="247.0" font-family="Microsoft YaHei" font-size="10" fill="#181698">普通图文  |  AI 形象图卡</text>
+<text x="562.0" y="300.0" font-family="Microsoft YaHei" font-size="11" font-weight="bold" fill="#262e46">衣橱单品</text>
+<text x="562.0" y="376.0" font-family="Microsoft YaHei" font-size="11" font-weight="bold" fill="#262e46">手动上传</text>
+<text x="562.0" y="452.0" font-family="Microsoft YaHei" font-size="11" font-weight="bold" fill="#262e46">虚拟方案</text>
+<text x="562.0" y="537.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#181698">平台文案</text>
+<text x="562.0" y="559.0" font-family="Microsoft YaHei" font-size="10" fill="#262e46">深秋型通勤穿搭｜焦糖色系</text>
+<text x="651.5" y="715.5" font-family="Microsoft YaHei" font-size="11" font-weight="bold" fill="#ffffff">图文发布到社区</text>
+<text x="657.5" y="839.5" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#6e7c98">创作工作台</text>
+<text x="952.0" y="210.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">帖子详情</text>
+<text x="962.0" y="561.0" font-family="Microsoft YaHei" font-size="12" font-weight="bold" fill="#181698">深秋通勤｜焦糖风衣的一周</text>
+<text x="962.0" y="584.0" font-family="Microsoft YaHei" font-size="9" fill="#6e7c98">林小满 · 深秋型 · 2 小时前</text>
+<text x="970.0" y="758.0" font-family="Microsoft YaHei" font-size="11" fill="#181698">点赞</text>
+<text x="1038.0" y="758.0" font-family="Microsoft YaHei" font-size="11" fill="#181698">收藏</text>
+<text x="1106.0" y="758.0" font-family="Microsoft YaHei" font-size="11" fill="#181698">评论</text>
+<text x="1174.0" y="758.0" font-family="Microsoft YaHei" font-size="11" fill="#181698">复刻</text>
+<text x="1064.0" y="839.5" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#6e7c98">帖子详情</text>
+<text x="100.0" y="867.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#96a4ba">M01  移动端适配</text>
+<text x="1240.0" y="865.0" font-family="Microsoft YaHei" font-size="12" fill="#aab6c8">ColorSense 原型稿 v1.0</text>
+</g>
+</svg>

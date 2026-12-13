@@ -3,10 +3,14 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Bookmark, FileText, Images, LayoutDashboard, PenLine, Repeat2, Save, Sparkles } from "lucide-react";
+import { ArrowLeft, Bookmark, FileText, HelpCircle, Images, LayoutDashboard, PenLine, Repeat2, Save, Share2, Sparkles } from "lucide-react";
 import { ManualComposer } from "./ManualComposer";
 import { AiComposer } from "./AiComposer";
+import { PlatformCopyPanel } from "./PlatformCopyPanel";
 import { DraftsPanel } from "./DraftsPanel";
+import { DistributionDialog } from "./DistributionDialog";
+import { XhsPublishDialog } from "./XhsPublishDialog";
+import { WorkbenchTour } from "./WorkbenchTour";
 import {
   parseCreateQuery,
   SOURCE_LABELS,
@@ -15,15 +19,58 @@ import {
 } from "@/lib/create-workbench";
 import type { CreateMaterial } from "@/lib/create-material";
 import { draftToMaterial, materialToDraft } from "@/lib/create-material";
+import {
+  DEFAULT_CREATION_PARAMS,
+  normalizeCreationParams,
+  type CreationParams,
+} from "@/lib/create-parameters";
 import { writeCommunityHandoff } from "@/lib/client/community-handoff";
 import { deleteDraft, getDraft, listDrafts, saveDraft } from "@/lib/client/creation-drafts";
 import { readCachedStyleImageUrl } from "@/components/StyleImageCard";
 import type { DraftSaveInput, DraftSummary } from "@/lib/creation-draft-schema";
+import type { PlatformCopy } from "@/lib/platform-copy";
 
 function deriveDraftTitle(content: string, mode: CreateMode): string {
   const firstLine = content.trim().split("\n")[0]?.trim() ?? "";
   if (firstLine) return firstLine.slice(0, 40);
   return mode === "ai" ? "AI 形象图卡草稿" : "图文草稿";
+}
+
+const HANDOFF_IMAGE_MIME = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+const HANDOFF_IMAGE_MAX_BYTES = 8 * 1024 * 1024;
+
+/** 当前素材对应的图片地址（最多 9 张）。 */
+function materialImageSources(material: CreateMaterial): { url: string; name: string }[] {
+  if (material.kind === "upload") {
+    return material.files.filter((file) => file.url).map((file) => ({ url: file.url, name: file.name }));
+  }
+  if (material.kind === "wardrobe") {
+    return material.items.filter((item) => item.imageUrl).map((item) => ({ url: item.imageUrl, name: item.name }));
+  }
+  if (material.kind === "outfit") {
+    return material.record.imageUrl ? [{ url: material.record.imageUrl, name: "历史穿搭" }] : [];
+  }
+  return [];
+}
+
+/** 把当前素材转成可交给社区发布页上传的图片文件；无法获取的会被跳过。 */
+async function materialToHandoffFiles(material: CreateMaterial): Promise<File[]> {
+  const sources = materialImageSources(material).slice(0, 9);
+  const results = await Promise.allSettled(
+    sources.map(async (source) => {
+      const response = await fetch(source.url);
+      if (!response.ok) throw new Error("图片读取失败");
+      const blob = await response.blob();
+      const mime = (blob.type || response.headers.get("content-type") || "").split(";")[0]?.trim().toLowerCase() ?? "";
+      if (!HANDOFF_IMAGE_MIME.has(mime) || blob.size > HANDOFF_IMAGE_MAX_BYTES) throw new Error("图片不可用");
+      const ext = mime.split("/")[1] || "jpg";
+      const name = /\.[a-z0-9]+$/i.test(source.name) ? source.name : `${source.name}.${ext}`;
+      return new File([blob], name, { type: mime });
+    }),
+  );
+  return results
+    .filter((result): result is PromiseFulfilledResult<File> => result.status === "fulfilled")
+    .map((result) => result.value);
 }
 
 /**
@@ -43,17 +90,37 @@ export function CreationWorkbench() {
   const [currentDraftId, setCurrentDraftId] = useState<string | null>(null);
   // AI 模式选中的诊断，提升到父级以便保存/载入草稿。
   const [selectedDiagnosisId, setSelectedDiagnosisId] = useState<string | null>(query.diagnosisId ?? null);
+  const [params, setParams] = useState<CreationParams>(DEFAULT_CREATION_PARAMS);
 
   const [drafts, setDrafts] = useState<DraftSummary[]>([]);
   const [draftsLoading, setDraftsLoading] = useState(false);
+  const [draftsError, setDraftsError] = useState(false);
   const [draftsOpen, setDraftsOpen] = useState(false);
+  const [distributionOpen, setDistributionOpen] = useState(false);
+  const [xhsDialogOpen, setXhsDialogOpen] = useState(false);
+  const [xhsCopy, setXhsCopy] = useState<PlatformCopy | null>(null);
   const [saving, setSaving] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
+
+  // 一键分发使用的图片：普通模式取当前多选素材，AI 模式取已生成图卡缓存。
+  const distributionImageUrls = useMemo(() => {
+    if (mode === "ai") {
+      const cached = readCachedStyleImageUrl(selectedDiagnosisId);
+      return cached ? [cached] : [];
+    }
+    return materialImageSources(material).map((source) => source.url).slice(0, 9);
+  }, [mode, material, selectedDiagnosisId]);
 
   async function refreshDrafts() {
     setDraftsLoading(true);
     try {
       const list = await listDrafts();
       setDrafts(list);
+      setDraftsError(false);
+    } catch {
+      // 草稿服务不可用（如表未建）时降级为空列表，不让页面抛未捕获异常。
+      setDrafts([]);
+      setDraftsError(true);
     } finally {
       setDraftsLoading(false);
     }
@@ -81,13 +148,20 @@ export function CreationWorkbench() {
     };
   }, []);
 
-  function handleHandoff() {
+  function handleOpenXhsPublish(copy: PlatformCopy) {
+    setXhsCopy(copy);
+    setXhsDialogOpen(true);
+    setDistributionOpen(false);
+  }
+
+  async function handleHandoff(meta: { title: string; tags: string[] }) {
     setNotice("");
     if (!content.trim()) {
       setNotice("请先填写文案，再带到社区发布。");
       return;
     }
-    if (writeCommunityHandoff(content)) {
+    const images = await materialToHandoffFiles(material);
+    if (writeCommunityHandoff(content, images, meta)) {
       router.push("/community/publish");
       return;
     }
@@ -106,6 +180,7 @@ export function CreationWorkbench() {
       payload: {
         material: materialToDraft(material),
         diagnosisId: selectedDiagnosisId ?? undefined,
+        params,
         ...(imageUrl ? { imageUrls: [imageUrl] } : {}),
       },
     };
@@ -135,6 +210,7 @@ export function CreationWorkbench() {
     setContent(draft.content);
     setMaterial(draftToMaterial(draft.payload.material));
     setSelectedDiagnosisId(draft.payload.diagnosisId ?? null);
+    setParams(normalizeCreationParams(draft.payload.params));
     setCurrentDraftId(draft.id);
     setNotice("已载入草稿，可继续编辑。");
   }
@@ -157,6 +233,7 @@ export function CreationWorkbench() {
     setContent("");
     setMaterial({ kind: "none" });
     setSelectedDiagnosisId(null);
+    setParams(DEFAULT_CREATION_PARAMS);
     setCurrentDraftId(null);
     setNotice("");
   }
@@ -179,8 +256,17 @@ export function CreationWorkbench() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={() => setDistributionOpen(true)}
+              data-tour-step="distribute"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#81bfe9]/35 bg-[#eef6ff] px-4 py-2 text-sm font-semibold text-[#181698] transition hover:bg-white"
+            >
+              <Share2 className="h-4 w-4" />一键分发
+            </button>
+            <button
+              type="button"
               onClick={handleSaveDraft}
               disabled={saving}
+              data-tour-step="save-draft"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#181698] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2320b8] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Save className="h-4 w-4" />{saving ? "保存中..." : "保存草稿"}
@@ -192,6 +278,14 @@ export function CreationWorkbench() {
             >
               <FileText className="h-4 w-4" />我的草稿（{drafts.length}）
             </button>
+            <button
+              type="button"
+              onClick={() => setTourOpen(true)}
+              title="查看使用引导"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#81bfe9]/30 bg-white px-3 py-2 text-sm font-semibold text-[#181698] transition hover:bg-[#eef6ff]"
+            >
+              <HelpCircle className="h-4 w-4" />帮助
+            </button>
             {query.source !== "direct" && (
               <Link href={sourceReturnHref(query)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#181698] hover:underline">
                 <ArrowLeft className="h-4 w-4" />返回来源
@@ -200,7 +294,7 @@ export function CreationWorkbench() {
           </div>
         </div>
 
-        <div className="mt-5 flex gap-2">
+        <div className="mt-5 flex gap-2" data-tour-step="mode-tabs">
           <ModeTab active={mode === "manual"} onClick={() => setMode("manual")} icon={<PenLine className="h-4 w-4" />} label="普通图文" />
           <ModeTab active={mode === "ai"} onClick={() => setMode("ai")} icon={<Sparkles className="h-4 w-4" />} label="AI 形象图卡" />
         </div>
@@ -213,15 +307,11 @@ export function CreationWorkbench() {
       <section className="glass-card-strong rounded-[28px] px-5 py-6 sm:px-8">
         <div className={mode === "manual" ? undefined : "hidden"}>
           <ManualComposer
-            content={content}
-            onContentChange={setContent}
             material={material}
             onMaterialChange={setMaterial}
             initialItemId={query.itemId}
             initialOutfitId={query.outfitId}
             initialLookIndex={query.lookIndex}
-            onHandoff={handleHandoff}
-            notice=""
           />
         </div>
         <div className={mode === "ai" ? undefined : "hidden"}>
@@ -230,9 +320,19 @@ export function CreationWorkbench() {
             preferredDiagnosisId={query.diagnosisId}
             selectedId={selectedDiagnosisId}
             onSelectedIdChange={setSelectedDiagnosisId}
+            params={params}
+            onParamsChange={setParams}
             onSwitchToManual={() => setMode("manual")}
           />
         </div>
+
+        <PlatformCopyPanel
+          content={content}
+          params={params}
+          onContentChange={setContent}
+          onHandoff={handleHandoff}
+          onOpenXhsPublish={handleOpenXhsPublish}
+        />
       </section>
 
       <section className="grid gap-4 sm:grid-cols-3">
@@ -242,18 +342,38 @@ export function CreationWorkbench() {
       </section>
 
       <section className="rounded-2xl border border-[#81bfe9]/20 bg-white/50 px-5 py-4 text-xs text-slate-400">
-        <p className="flex items-center gap-2"><Images className="h-4 w-4" />AI 生成图片会明确标识；素材保存与平台文案将在后续版本提供。</p>
+        <p className="flex items-center gap-2"><Images className="h-4 w-4" />AI 生成图片会明确标识；平台文案可直接输入或生成。</p>
       </section>
 
       <DraftsPanel
         open={draftsOpen}
         loading={draftsLoading}
+        error={draftsError}
         drafts={drafts}
         onClose={() => setDraftsOpen(false)}
         onLoad={handleLoadDraft}
         onDelete={handleDeleteDraft}
         onNew={handleNewDraft}
       />
+
+      <DistributionDialog
+        open={distributionOpen}
+        onClose={() => setDistributionOpen(false)}
+        content={content}
+        params={params}
+        imageUrls={distributionImageUrls}
+        mode={mode}
+        onOpenXhsPublish={handleOpenXhsPublish}
+      />
+
+      <XhsPublishDialog
+        open={xhsDialogOpen}
+        onClose={() => setXhsDialogOpen(false)}
+        copy={xhsCopy}
+        imageUrls={distributionImageUrls}
+      />
+
+      <WorkbenchTour open={tourOpen} onOpenChange={setTourOpen} />
     </div>
   );
 }

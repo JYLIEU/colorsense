@@ -1,0 +1,52 @@
+[
+  {
+    "case": "guest-nav-diagnose",
+    "url": "http://localhost:3000/upload",
+    "heading": "欢迎来到 ColorSense"
+  },
+  {
+    "case": "login-empty-submit",
+    "alert": "ColorSense 账户欢迎来到 ColorSense请选择登录或注册。完成邮箱验证后，即可保存个人形象信息并开始色彩诊断。登录注册邮箱登录请输入有效邮箱地址。邮箱密码邮箱登录社区管理员或内容审核员？管理员登录",
+    "url": "http://localhost:3000/login"
+  },
+  {
+    "case": "login-invalid-format",
+    "url": "http://localhost:3000/login",
+    "visibleText": "ColorSense\n返回首页\n美学社区\n创作工作台\n开始诊断\n我的衣橱\n搭配创作\n历史记录\n个人中心\n登录/注册\n\nColorSense 账户\n\n欢迎来到 ColorSense\n\n请选择登录或注册。完成邮箱验证后，即可保存个人形象信息并开始色彩诊断。\n\n登录\n注册\n邮箱登录\n\n请输入有效邮箱地址。\n\n邮箱\n密码\n邮箱登录\n社区管理员或内容审核员？\n管理员登录\n\nColorSense · 色彩慢慢淡出，灵感继续延展\n\n© 2026 Color Lab. Built by ZCR×LYX."
+  },
+  {
+    "case": "login-switch-register",
+    "url": "http://localhost:3000/login",
+    "bodyStart": "ColorSense\n返回首页\n美学社区\n创作工作台\n开始诊断\n我的衣橱\n搭配创作\n历史记录\n个人中心\n登录/注册\n\nColorSense 账户\n\n欢迎来到 ColorSense\n\n请选择登录或注册。完成邮箱验证后，即可保存个人形象信息并开始色彩诊断。\n\n登录\n注册\n邮箱注册\n邮箱\n密码\n邮箱注册\n社区管理员或内容审核员？\n管理员登录\n\nColorSense · 色彩慢慢淡出，灵感继续延展\n\n© 2026 Color Lab. Built by ZCR×LYX."
+  },
+  {
+    "case": "community-search",
+    "url": "http://localhost:3000/community",
+    "bodyStart": "ColorSense\n返回首页\n美学社区\n创作工作台\n开始诊断\n我的衣橱\n搭配创作\n历史记录\n个人中心\n登录/注册\n穿搭社区\n去创作\n+ 发布作品\n搜索\n筛选\n推荐\n同季型\n最新\n热门\n关注\n关键词：深秋 ×\n\n暂无符合条件的公开穿搭\n\n可以尝试重置筛选条件，或者发布你的第一组配色灵感。\n\n清空筛选\n去发一条笔记\n\nColorSense · 色彩慢慢淡出，灵感继续延展\n\n© 2026 Color Lab. Built by ZCR×LYX."
+  },
+  {
+    "case": "community-tab-同季型",
+    "bodyStart": "ColorSense\n返回首页\n美学社区\n创作工作台\n开始诊断\n我的衣橱\n搭配创作\n历史记录\n个人中心\n登录/注册\n穿搭社区\n去创作\n+ 发布作品\n搜索\n筛选\n推荐\n同季型\n最新\n热门\n关注\n关键词：深秋 ×\n你尚未拥有有效季型诊断结果，同季型流暂无法匹配；你可以先切换「为我推荐」「最新」或「热门」浏览全站灵感。\n\n暂"
+  },
+  {
+    "case": "community-tab-最新",
+    "bodyStart": "ColorSense\n返回首页\n美学社区\n创作工作台\n开始诊断\n我的衣橱\n搭配创作\n历史记录\n个人中心\n登录/注册\n穿搭社区\n去创作\n+ 发布作品\n搜索\n筛选\n推荐\n同季型\n最新\n热门\n关注\n关键词：深秋 ×\n\n暂无符合条件的公开穿搭\n\n可以尝试重置筛选条件，或者发布你的第一组配色灵感。\n\n清空筛选\n去发一条笔记\n\nC"
+  },
+  {
+    "case": "community-tab-热门",
+    "bodyStart": "ColorSense\n返回首页\n美学社区\n创作工作台\n开始诊断\n我的衣橱\n搭配创作\n历史记录\n个人中心\n登录/注册\n穿搭社区\n去创作\n+ 发布作品\n搜索\n筛选\n推荐\n同季型\n最新\n热门\n关注\n关键词：深秋 ×\n\n暂无符合条件的公开穿搭\n\n可以尝试重置筛选条件，或者发布你的第一组配色灵感。\n\n清空筛选\n去发一条笔记\n\nC"
+  },
+  {
+    "case": "community-tab-关注",
+    "bodyStart": "ColorSense\n返回首页\n美学社区\n创作工作台\n开始诊断\n我的衣橱\n搭配创作\n历史记录\n个人中心\n登录/注册\n穿搭社区\n去创作\n+ 发布作品\n搜索\n筛选\n推荐\n同季型\n最新\n热门\n关注\n关键词：深秋 ×\n\n暂无符合条件的公开穿搭\n\n可以尝试重置筛选条件，或者发布你的第一组配色灵感。\n\n清空筛选\n去发一条笔记\n\nC"
+  },
+  {
+    "case": "community-filter-panel",
+    "bodyStart": "ColorSense\n返回首页\n美学社区\n创作工作台\n开始诊断\n我的衣橱\n搭配创作\n历史记录\n个人中心\n登录/注册\n穿搭社区\n去创作\n+ 发布作品\n搜索\n筛选\n推荐\n同季型\n最新\n热门\n关注\n季型\n全部季型\n春季型\n夏季型\n秋季型\n冬季型\n场景\n不限\n通勤\n校园\n约会\n旅行\n日常\n聚会\n风格\n不限\n简约\n韩系\n法式\n日系\n复古\n运动\n极简\n职场\n主色\n仅看 AI 参考\n重置全部筛选\n关键词：深秋 ×\n\n暂无符合条件的公开穿搭\n\n可以尝试重置筛选条件，或者发布你的第一组配色灵感。\n\n清空筛选\n去发一条笔记\n\nColorSense · 色彩慢慢淡出，灵感继续延展\n\n© 2026 Color Lab. Built by ZCR×LYX."
+  },
+  {
+    "case": "admin-login-invalid",
+    "url": "http://localhost:3000/admin/login",
+    "bodyStart": "ColorSense · 管理后台\n返回社区\n返回普通用户登录\nAdmin & Moderator Authentication\n社区管理后台登录\n\n使用服务端授权的管理员 / 审核员用户名与密码登录，不要求邮箱或手机号，不开放公开注册。\n\n用户名或密码错误。\n\n管理员用户名\n密码\n登录管理后台\n需要登录普通社区账号？\n返回普通用户登录\n安全提示：连续输错密码 5 次将触发 15 分钟临时锁定；管理员账号仅可通过服务端 CLI 脚本（npm run admin:create）创建，普通用户无法通过注册或接口提权进入后台。\n\nColorSense · 色彩慢慢淡出，灵感继续延展\n\n© 2026 "
+  }
+]

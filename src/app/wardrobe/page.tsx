@@ -241,7 +241,7 @@ export default function WardrobePage() {
                 <Shirt className="h-4 w-4" aria-hidden="true" />
                 个人衣橱
               </p>
-              <h1 className="mt-3 text-3xl font-bold text-slate-950">{accountName} 的衣橱</h1>
+              <h1 className="mt-3 break-all text-3xl font-bold text-slate-950">{accountName} 的衣橱</h1>
               <p className="mt-2 text-sm text-slate-600">
                 上传<b className="font-semibold text-indigo-600">穿搭照</b>自动拆解成多件单品，
                 或上传<b className="font-semibold text-indigo-600">单件平铺/挂拍图</b>自动抠图去背景；
@@ -369,7 +369,7 @@ export default function WardrobePage() {
                     ))}
                   </div>
 
-                  <div className="flex w-fit gap-1 rounded-full bg-indigo-50/60 p-1">
+                  <div className="flex w-fit max-w-full flex-wrap gap-1 rounded-full bg-indigo-50/60 p-1">
                     {groupByOptions.map((option) => {
                       const active = groupBy === option.value;
                       return (
@@ -445,7 +445,7 @@ export default function WardrobePage() {
                             </span>
                           </h2>
                         )}
-                        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
                           {group.items.map((item) => {
                             const colorSeason = colorSeasons[item.id] ?? "";
                             const thickness = thicknessOfMaterial(item.material ?? "");
@@ -454,11 +454,11 @@ export default function WardrobePage() {
                             return (
                               <div
                                 key={item.id}
-                                className="group relative flex flex-col overflow-hidden rounded-2xl border border-indigo-100 bg-white/80"
+                                className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-indigo-100 bg-white/80"
                               >
                                 <div className="relative aspect-square overflow-hidden bg-white">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img src={item.imageUrl} alt={item.name} className="h-full w-full object-contain" />
+                                  <img loading="lazy" src={item.imageUrl} alt={item.name} className="h-full w-full object-contain" />
                                   {wished && (
                                     <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-rose-500/90 px-2 py-0.5 text-[11px] font-bold text-white shadow">
                                       心愿

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fd"/><stop offset="1" stop-color="#deebfd"/></linearGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+<g id="layer-shapes" data-name="Shapes">
+<rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+<ellipse cx="105" cy="75" rx="330" ry="255" fill="#81bfe9" fill-opacity="0.30" filter="url(#soft)"/>
+<ellipse cx="1380" cy="85" rx="320" ry="225" fill="#578af4" fill-opacity="0.18" filter="url(#soft)"/>
+<ellipse cx="1036" cy="880" rx="280" ry="260" fill="#81bfe9" fill-opacity="0.24" filter="url(#soft)"/>
+<rect x="0.0" y="0.0" width="1440.0" height="72.0" rx="0" fill="#ffffff"/>
+<rect x="40.0" y="18.0" width="36.0" height="36.0" rx="12" fill="#181698"/>
+<rect x="453.0" y="58.0" width="60.0" height="4.0" rx="2" fill="#181698"/>
+<rect x="1140.0" y="20.0" width="260.0" height="32.0" rx="16" fill="#f5f9ff" stroke="#cbdcf0" stroke-width="1"/>
+<ellipse cx="1378.0" cy="36.0" rx="16.0" ry="16.0" fill="#578af4"/>
+<rect x="100.0" y="190.0" width="800.0" height="610.0" rx="26" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<ellipse cx="500.0" cy="378.0" rx="60.0" ry="60.0" fill="#eef5ff"/>
+<rect x="430.0" y="548.0" width="140.0" height="44.0" rx="14" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="140.0" y="700.0" width="100.0" height="80.0" rx="12" fill="#dbe9f9"/>
+<ellipse cx="178.0" cy="736.0" rx="14.0" ry="14.0" fill="#ffffff"/>
+<rect x="258.0" y="700.0" width="100.0" height="80.0" rx="12" fill="#dbe9f9"/>
+<ellipse cx="296.0" cy="736.0" rx="14.0" ry="14.0" fill="#ffffff"/>
+<rect x="376.0" y="700.0" width="100.0" height="80.0" rx="12" fill="#dbe9f9"/>
+<ellipse cx="414.0" cy="736.0" rx="14.0" ry="14.0" fill="#ffffff"/>
+<rect x="498.0" y="700.0" width="100.0" height="80.0" rx="12" fill="#ffffff" stroke="#81bfe9" stroke-width="1"/>
+<rect x="930.0" y="190.0" width="410.0" height="610.0" rx="26" fill="#fafcff" stroke="#cbdcf0" stroke-width="1"/>
+<ellipse cx="976.0" cy="278.0" rx="16.0" ry="16.0" fill="#e8f0ff"/>
+<ellipse cx="976.0" cy="366.0" rx="16.0" ry="16.0" fill="#e8f0ff"/>
+<ellipse cx="976.0" cy="454.0" rx="16.0" ry="16.0" fill="#e8f0ff"/>
+<ellipse cx="976.0" cy="542.0" rx="16.0" ry="16.0" fill="#e8f0ff"/>
+<rect x="960.0" y="626.0" width="350.0" height="86.0" rx="16" fill="#fff9eb"/>
+<rect x="960.0" y="736.0" width="350.0" height="46.0" rx="14" fill="#181698"/>
+</g>
+<g id="layer-lines" data-name="Lines">
+<polyline points="0.0,72.0 1440.0,72.0" fill="none" stroke="#cbdcf0" stroke-width="1"/>
+<polyline points="140.0,230.0 148.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,640.0 148.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="156.0,230.0 164.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="156.0,640.0 164.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="172.0,230.0 180.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="172.0,640.0 180.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="188.0,230.0 196.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="188.0,640.0 196.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="204.0,230.0 212.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="204.0,640.0 212.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="220.0,230.0 228.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="220.0,640.0 228.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="236.0,230.0 244.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="236.0,640.0 244.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="252.0,230.0 260.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="252.0,640.0 260.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="268.0,230.0 276.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="268.0,640.0 276.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="284.0,230.0 292.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="284.0,640.0 292.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="300.0,230.0 308.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="300.0,640.0 308.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="316.0,230.0 324.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="316.0,640.0 324.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="332.0,230.0 340.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="332.0,640.0 340.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="348.0,230.0 356.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="348.0,640.0 356.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="364.0,230.0 372.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="364.0,640.0 372.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="380.0,230.0 388.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="380.0,640.0 388.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="396.0,230.0 404.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="396.0,640.0 404.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="412.0,230.0 420.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="412.0,640.0 420.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="428.0,230.0 436.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="428.0,640.0 436.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="444.0,230.0 452.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="444.0,640.0 452.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="460.0,230.0 468.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="460.0,640.0 468.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="476.0,230.0 484.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="476.0,640.0 484.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="492.0,230.0 500.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="492.0,640.0 500.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="508.0,230.0 516.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="508.0,640.0 516.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="524.0,230.0 532.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="524.0,640.0 532.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="540.0,230.0 548.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="540.0,640.0 548.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="556.0,230.0 564.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="556.0,640.0 564.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="572.0,230.0 580.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="572.0,640.0 580.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="588.0,230.0 596.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="588.0,640.0 596.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="604.0,230.0 612.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="604.0,640.0 612.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="620.0,230.0 628.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="620.0,640.0 628.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="636.0,230.0 644.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="636.0,640.0 644.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="652.0,230.0 660.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="652.0,640.0 660.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="668.0,230.0 676.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="668.0,640.0 676.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="684.0,230.0 692.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="684.0,640.0 692.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="700.0,230.0 708.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="700.0,640.0 708.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="716.0,230.0 724.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="716.0,640.0 724.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="732.0,230.0 740.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="732.0,640.0 740.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="748.0,230.0 756.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="748.0,640.0 756.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="764.0,230.0 772.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="764.0,640.0 772.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="780.0,230.0 788.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="780.0,640.0 788.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="796.0,230.0 804.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="796.0,640.0 804.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="812.0,230.0 820.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="812.0,640.0 820.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="828.0,230.0 836.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="828.0,640.0 836.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="844.0,230.0 852.0,230.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="844.0,640.0 852.0,640.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,230.0 140.0,238.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,230.0 860.0,238.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,246.0 140.0,254.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,246.0 860.0,254.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,262.0 140.0,270.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,262.0 860.0,270.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,278.0 140.0,286.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,278.0 860.0,286.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,294.0 140.0,302.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,294.0 860.0,302.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,310.0 140.0,318.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,310.0 860.0,318.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,326.0 140.0,334.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,326.0 860.0,334.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,342.0 140.0,350.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,342.0 860.0,350.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,358.0 140.0,366.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,358.0 860.0,366.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,374.0 140.0,382.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,374.0 860.0,382.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,390.0 140.0,398.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,390.0 860.0,398.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,406.0 140.0,414.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,406.0 860.0,414.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,422.0 140.0,430.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,422.0 860.0,430.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,438.0 140.0,446.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,438.0 860.0,446.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,454.0 140.0,462.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,454.0 860.0,462.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,470.0 140.0,478.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,470.0 860.0,478.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,486.0 140.0,494.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,486.0 860.0,494.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,502.0 140.0,510.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,502.0 860.0,510.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,518.0 140.0,526.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,518.0 860.0,526.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,534.0 140.0,542.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,534.0 860.0,542.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,550.0 140.0,558.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,550.0 860.0,558.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,566.0 140.0,574.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,566.0 860.0,574.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,582.0 140.0,590.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,582.0 860.0,590.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,598.0 140.0,606.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,598.0 860.0,606.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,614.0 140.0,622.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,614.0 860.0,622.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="140.0,630.0 140.0,638.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="860.0,630.0 860.0,638.0" fill="none" stroke="#81bfe9" stroke-width="2"/>
+<polyline points="158.0,738.0 176.0,684.0 195.0,722.0 212.0,696.0 222.0,740.0" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="276.0,738.0 294.0,684.0 313.0,722.0 330.0,696.0 340.0,740.0" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="394.0,738.0 412.0,684.0 431.0,722.0 448.0,696.0 458.0,740.0" fill="none" stroke="#ffffff" stroke-width="3"/>
+<polyline points="971.0,278.0 974.9,282.1" fill="none" stroke="#2b9c74" stroke-width="3"/>
+<polyline points="974.9,282.1 981.4,273.9" fill="none" stroke="#2b9c74" stroke-width="3"/>
+<polyline points="971.0,366.0 974.9,370.1" fill="none" stroke="#2b9c74" stroke-width="3"/>
+<polyline points="974.9,370.1 981.4,361.9" fill="none" stroke="#2b9c74" stroke-width="3"/>
+<polyline points="971.0,454.0 974.9,458.1" fill="none" stroke="#2b9c74" stroke-width="3"/>
+<polyline points="974.9,458.1 981.4,449.9" fill="none" stroke="#2b9c74" stroke-width="3"/>
+<polyline points="971.0,542.0 974.9,546.0" fill="none" stroke="#2b9c74" stroke-width="3"/>
+<polyline points="974.9,546.0 981.4,538.0" fill="none" stroke="#2b9c74" stroke-width="3"/>
+</g>
+<g id="layer-text" data-name="Text">
+<text x="50.0" y="47.0" font-family="Microsoft YaHei" font-size="22" font-weight="bold" fill="#ffffff">C</text>
+<text x="88.0" y="43.0" font-family="Microsoft YaHei" font-size="19" font-weight="bold" fill="#181698">ColorSense</text>
+<text x="250.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">美学社区</text>
+<text x="344.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">创作工作台</text>
+<text x="453.0" y="43.0" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">开始诊断</text>
+<text x="547.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">我的衣橱</text>
+<text x="641.0" y="43.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">历史记录</text>
+<text x="1154.0" y="41.0" font-family="Microsoft YaHei" font-size="13" fill="#96a4ba">搜索穿搭关键词 / 作者</text>
+<text x="1371.0" y="41.1" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#ffffff">林</text>
+<text x="1352.0" y="64.0" font-family="Microsoft YaHei" font-size="11" fill="#6e7c98"></text>
+<text x="100.0" y="130.0" font-family="Microsoft YaHei" font-size="28" font-weight="bold" fill="#181698">开始色彩诊断</text>
+<text x="100.0" y="160.0" font-family="Microsoft YaHei" font-size="15" fill="#6e7c98">上传一张正面、光线均匀的照片，AI 将分析肤色、明度与对比度。</text>
+<text x="480.0" y="399.0" font-family="Microsoft YaHei" font-size="40" font-weight="bold" fill="#578af4">＋</text>
+<text x="376.5" y="483.5" font-family="Microsoft YaHei" font-size="19" font-weight="bold" fill="#181698">拖拽照片到此处，或点击上传</text>
+<text x="369.5" y="514.5" font-family="Microsoft YaHei" font-size="13" fill="#6e7c98">支持 JPG / PNG / WebP，单张不超过 8 MB</text>
+<text x="470.0" y="576.5" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#181698">选择照片</text>
+<text x="140.0" y="682.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#262e46">已选照片</text>
+<text x="190.0" y="753.5" font-family="Microsoft YaHei" font-size="15" fill="#788eac"></text>
+<text x="308.0" y="753.5" font-family="Microsoft YaHei" font-size="15" fill="#788eac"></text>
+<text x="426.0" y="753.5" font-family="Microsoft YaHei" font-size="15" fill="#788eac"></text>
+<text x="536.0" y="752.0" font-family="Microsoft YaHei" font-size="24" fill="#578af4">＋</text>
+<text x="960.0" y="236.0" font-family="Microsoft YaHei" font-size="17" font-weight="bold" fill="#181698">拍摄建议</text>
+<text x="1004.0" y="275.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#262e46">正脸无遮挡</text>
+<text x="1004.0" y="299.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">避免头发、手部遮挡面部轮廓</text>
+<text x="1004.0" y="363.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#262e46">自然光环境</text>
+<text x="1004.0" y="387.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">避免逆光、滤镜与强美颜</text>
+<text x="1004.0" y="451.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#262e46">素颜或淡妆</text>
+<text x="1004.0" y="475.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">浓妆会影响肤色采样准确度</text>
+<text x="1004.0" y="539.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#262e46">单人出镜</text>
+<text x="1004.0" y="563.0" font-family="Microsoft YaHei" font-size="12" fill="#6e7c98">多人合照无法准确定位</text>
+<text x="978.0" y="656.0" font-family="Microsoft YaHei" font-size="13" font-weight="bold" fill="#c48a26">隐私提示</text>
+<text x="978.0" y="679.0" font-family="Microsoft YaHei" font-size="12" fill="#967a3e">照片仅用于本次诊断分析，不会公开展示。</text>
+<text x="1105.0" y="765.5" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#ffffff">开始诊断</text>
+<text x="100.0" y="867.0" font-family="Microsoft YaHei" font-size="14" font-weight="bold" fill="#96a4ba">P04  照片上传</text>
+<text x="1240.0" y="865.0" font-family="Microsoft YaHei" font-size="12" fill="#aab6c8">ColorSense 原型稿 v1.0</text>
+</g>
+</svg>
